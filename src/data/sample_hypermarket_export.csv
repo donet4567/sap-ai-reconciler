@@ -1,0 +1,9 @@
+plant_code,article_number,article_description,material_doc,movement_type,sap_book_qty,physical_count_qty,unit_cost_usd,pos_idoc_status,idoc_number,po_or_delivery_ref,notes
+4102,10045821,Basmati Rice 10kg Premium,5000918201,101,148,100,18.50,53,,PO-4500881210,Two identical MIGO 101 GR postings of 48 units logged 6 mins apart on same delivery note DN-99412 without 102 reversal
+4102,10078214,Extra Virgin Olive Oil 1L,4901223811,251,92,40,14.20,51,IDOC-000849120,WPUUMS-POS-LANE14,Nightly POS inbound WPUUMS sales IDoc failed with Status 51 article lock across lanes 12-19; 52 units sold at POS not deducted in SAP
+4102,10099104,Wireless Barcode Scanner Battery Pack,4901224100,301,65,25,32.00,53,,STO-800192441,Inter-store MB1B 301 transfer posted from DC 4000; 40 units still stuck in-transit pending VL02N / MIGO 305 receiving confirmation
+4102,20031590,Organic Almond Milk 1L Case,5000919944,702,264,22,4.50,53,,MI20-00104482,HHT scanned outer case EAN mapped as EA instead of CAR (12 EA/CAR) in MM43; book qty inflated by exact 12x pack ratio
+4102,30011842,Fresh Norwegian Salmon Fillet kg,4901225012,702,38,11,24.00,53,,MI20-00104519,Perishable spoilage bin disposed over weekend shift; no MB1A 551 scrapping goods issue posted to cost center
+4102,40088210,Bulk Catering Cooking Oil 20L Tin,8000541920,601,110,60,42.00,53,,SO-10092811 / DN-8000541920,B2B hotel order physically dispatched from loading bay but VL02N Post Goods Issue blocked by VA02 credit hold
+4102,10011200,Mineral Water 500ml 24pk,5000917001,101,320,320,3.80,53,,PO-4500880901,Balanced GR and shelf audit
+4102,10055312,Laundry Detergent 3L,5000917440,251,85,84,9.90,53,,WPUUMS-POS-LANE04,Minor 1-unit rounding tolerance within store threshold

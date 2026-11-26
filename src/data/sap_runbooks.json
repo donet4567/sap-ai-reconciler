@@ -1,0 +1,58 @@
+[
+  {
+    "id": "SOP-001",
+    "title": "POS-to-SAP Inbound/Outbound IDoc Status 51 Sync Failure",
+    "category": "POS_IDOC_SYNC_FAILURE",
+    "tcodes": ["WE01", "WE02", "WE05", "BD87", "MB51", "MM43"],
+    "movementTypes": ["251", "252"],
+    "content": "When high-volume retail POS lanes record checkout sales (WPUUMS/WPUBON) that fail to post into SAP IS-Retail, store book stock remains artificially inflated compared to shelf stock. Analysts must inspect failed IDocs with Status 51 in WE02/WE05 (or trigger outbound article sync via WE01). Common causes include missing EAN/article listing in MM43, locked material master during night batch, or invalid tax/storage location mapping. After correcting master data or lock contention, reprocess failed IDocs via BD87 and cross-check posted 251 sales movements in MB51 before closing the GLPI incident."
+  },
+  {
+    "id": "SOP-002",
+    "title": "Duplicate Goods Receipt (GR) Without 102 Reversal",
+    "category": "DUPLICATE_GOODS_RECEIPT",
+    "tcodes": ["MB51", "MIGO", "ME23N", "MIRO"],
+    "movementTypes": ["101", "102", "122"],
+    "content": "Duplicate Goods Receipts occur when receiving clerks post the same supplier delivery note twice in MIGO (Movement Type 101) across back-to-back shifts or HHT retry timeouts. Symptoms include identical PO reference, identical quantity, and positive book-stock surplus matching exact carton/pallet multiples without a corresponding 102 reversal or 122 return-to-vendor posting. Verify document timestamps and delivery note headers in MB51 and ME23N, reverse the duplicate material document via MIGO (Movement Type 102) before Finance clears MIRO invoice verification, and log preventive retraining."
+  },
+  {
+    "id": "SOP-003",
+    "title": "Inter-Store / DC Stock Transfer Stuck In-Transit",
+    "category": "STUCK_STOCK_TRANSFER",
+    "tcodes": ["MB1B", "MIGO", "MB51", "MB5T", "VL02N"],
+    "movementTypes": ["301", "303", "305", "311", "641"],
+    "content": "Stock transfers between Distribution Center (DC) and hypermarket sites using MB1B (Movement Types 301/303/311) or STO outbound deliveries (VL02N / 641) create negative variance at the receiving site when Goods Issue is posted at origin without completing two-step Goods Receipt (305/101) at destination. Inspect stock in transit via MB5T and movement history in MB51, verify physical pallet arrival at receiving bay with warehouse supervisor, confirm pending outbound delivery in VL02N, and complete receipt posting in MIGO."
+  },
+  {
+    "id": "SOP-004",
+    "title": "High-Value Physical Inventory Count Variance & Shrinkage Audit",
+    "category": "PHYSICAL_INVENTORY_VARIANCE",
+    "tcodes": ["MI01", "MI04", "MI07", "MI20", "MB51"],
+    "movementTypes": ["701", "702"],
+    "content": "Physical inventory count differences surfaced in MI20 exceeding threshold (>15 units or >$500 financial exposure) must undergo mandatory recount verification before posting MI07 inventory adjustment (Movement Types 701 gain / 702 loss). Review recent MB51 movements for unposted goods issues, cross-check HHT count sheets against bin locations, verify no open POS IDocs or unreceived transfers explain the delta, obtain Store Manager sign-off for high-value write-offs, and escalate systemic shrinkage patterns via GLPI to Central ERP & Loss Prevention."
+  },
+  {
+    "id": "SOP-005",
+    "title": "Article Master / UOM & EAN Barcode Mismatch on HHT Scanners",
+    "category": "ARTICLE_MASTER_UOM_MISMATCH",
+    "tcodes": ["MM43", "MM42", "MB51", "WE01"],
+    "movementTypes": ["101", "251", "701", "702"],
+    "content": "When handheld inventory terminals (PDA/HHT) or POS checkout scanners scan an inner-pack or case EAN mapped to the wrong Unit of Measure (Base UOM EA vs CAR/BOX) in SAP IS-Retail Article Master (MM43 -> Basic Data / Additional Data -> Units of Measure), stock counts inflate or deflate by exact pack-size multiples (e.g., 12x or 24x). Audit EAN/UPC and conversion ratios in MM43, request Master Data team correction via MM42, push updated article master IDocs to POS lanes via WE01, and correct inflated inventory counts."
+  },
+  {
+    "id": "SOP-006",
+    "title": "Unposted Internal Consumption, Damage & Spoilage Write-Off",
+    "category": "UNPOSTED_SPOILAGE_ISSUE",
+    "tcodes": ["MB1A", "MIGO", "MB51", "MI20"],
+    "movementTypes": ["201", "551", "552"],
+    "content": "Fresh-food, bakery, and damaged retail stock physically discarded without posting Goods Issue for scrapping (MB1A / MIGO Movement Type 551) or cost-center consumption (Movement Type 201) causes persistent book-over-physical variances during MI20 cycle counts. Confirm physical disposal logs with department supervisors, post retroactive scrapping via MB1A/MIGO (Mvt 551) with reason code and cost center, and verify updated stock balance in MB51."
+  },
+  {
+    "id": "SOP-007",
+    "title": "B2B Wholesale Sales Order / Outbound Delivery PGI Pending",
+    "category": "DELIVERY_PGI_PENDING",
+    "tcodes": ["VA02", "VL02N", "MB51", "MD04"],
+    "movementTypes": ["601", "602"],
+    "content": "When bulk or B2B hypermarket orders are physically dispatched from the warehouse dock without completing Post Goods Issue (PGI) in VL02N (Movement Type 601) due to credit block, incomplete sales order data in VA02, or batch split errors, SAP inventory remains overstated by the exact order quantity. Inspect order status in VA02 and delivery document flow in VL02N, clear credit/delivery block with Commercial/Finance, execute PGI in VL02N, and confirm 601 deduction in MB51."
+  }
+]

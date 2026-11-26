@@ -1,0 +1,32 @@
+{
+  "name": "sap-ai-reconciler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered SAP MM / IS-Retail inventory & POS-to-SAP IDoc discrepancy copilot using hybrid pgvector RAG, Zod structured outputs, and automated LLM evals.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/reconciler.test.ts",
+    "eval": "tsx evals/run_evals.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^1.27.0",
+    "@supabase/supabase-js": "^2.76.0",
+    "lucide-react": "^0.548.0",
+    "next": "^15.5.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.16",
+    "@types/node": "^22.18.12",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "tailwindcss": "^4.1.16",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
