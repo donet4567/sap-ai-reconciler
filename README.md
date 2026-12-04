@@ -1,5 +1,7 @@
 # SAP AI Reconciler — IS-Retail & MM Inventory / IDoc Discrepancy Copilot
 
+[![CI — Tests, AI Evals & Build](https://github.com/donetj/sap-ai-reconciler/actions/workflows/ci.yml/badge.svg)](https://github.com/donetj/sap-ai-reconciler/actions/workflows/ci.yml)
+
 An enterprise **Applied AI + SAP ERP** application built from **6 years of real-world SAP IS-Retail & hypermarket IT operations** (supporting 1,000+ users and 48 high-volume POS lanes).
 
 Instead of asking an LLM to guess numbers from raw spreadsheets, **SAP AI Reconciler** pairs a **100% deterministic TypeScript financial/variance engine** with **Hybrid RAG (`Supabase pgvector` + BM25)**, **Google Gemini 2.5 Flash structured JSON triage (`Zod`)**, an **anti-hallucination citation guardrail**, and **one-click GLPI / ServiceNow L3 ticket generation**—backed by an automated golden-dataset evaluation suite.
@@ -44,7 +46,7 @@ Evaluated against 8 golden SAP MM / IS-Retail / SD / POS operational failure sce
 ## Quick Start (Local Development)
 
 ```bash
-git clone https://github.com/<your-username>/sap-ai-reconciler.git
+git clone https://github.com/donetj/sap-ai-reconciler.git
 cd sap-ai-reconciler
 npm install
 npm run dev
