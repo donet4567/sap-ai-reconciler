@@ -1,6 +1,9 @@
 # SAP AI Reconciler — IS-Retail & MM Inventory / IDoc Discrepancy Copilot
 
 [![CI — Tests, AI Evals & Build](https://github.com/donetj/sap-ai-reconciler/actions/workflows/ci.yml/badge.svg)](https://github.com/donetj/sap-ai-reconciler/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?logo=vercel&logoColor=white)](https://sap-ai-reconciler.vercel.app/)
+
+**Live Production App:** [https://sap-ai-reconciler.vercel.app](https://sap-ai-reconciler.vercel.app/)
 
 An enterprise **Applied AI + SAP ERP** application built from **6 years of real-world SAP IS-Retail & hypermarket IT operations** (supporting 1,000+ users and 48 high-volume POS lanes).
 
