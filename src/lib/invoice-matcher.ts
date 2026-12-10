@@ -493,7 +493,7 @@ export async function runThreeWayInvoiceMatch(
   let executiveNote =
     base.summary.blockedLines === 0
       ? `All ${base.summary.totalLines} invoice lines cleared deterministic 3-way verification within ±${priceTolerancePct}% price tolerance and are ready for SAP MIRO posting.`
-      : `${base.summary.blockedLines} of ${base.summary.totalLines} invoice lines failed 3-way match (preventing ${base.currency} ${base.summary.totalExposure.toFixed(2)} in overbilling/unverified postings). Prioritize missing GRNs and duplicate invoice blocks in MRBR before payment run.`;
+      : `${base.summary.blockedLines} of ${base.summary.totalLines} invoice lines failed 3-way match (preventing ${base.currency} ${base.summary.totalExposure.toLocaleString("en-US", { minimumFractionDigits: 2 })} in overbilling/unverified postings). Prioritize missing GRNs and duplicate invoice blocks in MRBR before payment run.`;
 
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (apiKey && base.items.length > 0) {

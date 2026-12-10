@@ -21,6 +21,7 @@ import {
 import type { QuoteComparisonReport } from "@/lib/quote-comparator";
 
 const CURRENCIES: SupportedCurrency[] = ["AED", "QAR", "SAR", "USD", "EUR", "INR"];
+const fmt = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const DEFAULT_RAW_QUOTES = `Al Noor Gulf Beverages | AED 31.50 per carton (24 ea) x 200 | freight 150 | duty 0% | 2 days | Net 45
 EuroSource Beverage Export | EUR 3.35 per case (12 ea) x 400 | freight 290 | duty 5% | 14 days | Net 30
@@ -175,24 +176,23 @@ export default function QuoteComparisonTool() {
     : 1;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Header Bar */}
-      <div className="flex flex-col gap-4 rounded-xl border border-slate-800 bg-slate-900/60 p-5 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-4 rounded-xl border border-[#E6E2D8] bg-white p-5 shadow-xs lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-white">
-            Vendor Quote Comparison (Multi-Currency &amp; Multi-UOM Normalizer)
+          <h2 className="text-lg font-semibold text-[#171614]">
+            Vendor Quote Comparison (Multi-Currency &amp; Pack Normalizer)
           </h2>
-          <p className="mt-1 text-sm text-slate-400">
-            Normalize supplier quotes across different currencies (AED, QAR, SAR, USD, EUR, INR),
-            pack sizes (EA, Box, Case, Pallet), freight, and customs duties into exact landed cost per base unit.
+          <p className="mt-1 text-sm text-[#57534E]">
+            Compare supplier quotes in different currencies (AED, QAR, SAR, USD, EUR, INR), pack sizes (EA, Box, Carton, Pallet), freight, and customs duty on a true landed cost per unit basis.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           <button
             onClick={() => loadScenario("beverages")}
             disabled={loading}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-cyan-500 px-3.5 py-2 text-xs font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:opacity-50"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#1842B6] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#123494] disabled:opacity-50"
           >
             <Play className="h-3.5 w-3.5" />
             GCC Beverages (AED/EUR/USD)
@@ -200,27 +200,27 @@ export default function QuoteComparisonTool() {
           <button
             onClick={() => loadScenario("pos_hardware")}
             disabled={loading}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-slate-500"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#D6D1C6] bg-white px-3.5 py-2 text-xs font-medium text-[#171614] transition hover:border-[#154D3A] hover:text-[#154D3A]"
           >
-            <Globe2 className="h-3.5 w-3.5 text-emerald-400" />
+            <Globe2 className="h-3.5 w-3.5 text-[#154D3A]" />
             POS Hardware (QAR/USD/SAR)
           </button>
         </div>
       </div>
 
       {/* Controls Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-800 bg-slate-900/40 px-4 py-2.5 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E6E2D8] bg-white px-4 py-2.5 text-xs">
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="font-medium text-slate-400">Normalize All Quotes To:</span>
-          <div className="flex gap-1">
+          <span className="font-medium text-[#57534E]">Normalize All Quotes To:</span>
+          <div className="flex flex-wrap gap-1">
             {CURRENCIES.map((curr) => (
               <button
                 key={curr}
                 onClick={() => handleBaseCurrencyChange(curr)}
-                className={`cursor-pointer rounded px-2.5 py-1 font-mono font-semibold transition ${
+                className={`cursor-pointer rounded-md px-2.5 py-1 font-mono font-semibold transition ${
                   baseCurrency === curr
-                    ? "bg-cyan-500 text-slate-950"
-                    : "border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500"
+                    ? "bg-[#1842B6] text-white"
+                    : "border border-[#E6E2D8] bg-[#FAF9F6] text-[#57534E] hover:text-[#171614]"
                 }`}
               >
                 {curr}
@@ -229,13 +229,13 @@ export default function QuoteComparisonTool() {
           </div>
         </div>
 
-        <div className="flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-950 p-0.5">
+        <div className="flex items-center gap-1 rounded-lg border border-[#E6E2D8] bg-[#FAF9F6] p-0.5">
           <button
             onClick={() => setInputMode("structured")}
             className={`cursor-pointer rounded-md px-3 py-1 font-medium transition ${
               inputMode === "structured"
-                ? "bg-slate-800 text-white"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-white text-[#171614] shadow-xs"
+                : "text-[#57534E] hover:text-[#171614]"
             }`}
           >
             Vendor Cards
@@ -244,8 +244,8 @@ export default function QuoteComparisonTool() {
             onClick={() => setInputMode("raw")}
             className={`cursor-pointer rounded-md px-3 py-1 font-medium transition ${
               inputMode === "raw"
-                ? "bg-slate-800 text-white"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-white text-[#171614] shadow-xs"
+                : "text-[#57534E] hover:text-[#171614]"
             }`}
           >
             Paste Raw Quotes
@@ -253,18 +253,18 @@ export default function QuoteComparisonTool() {
         </div>
       </div>
 
-      {/* Editable Vendor Input Area */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-5">
+      {/* Vendor Input Cards */}
+      <div className="rounded-xl border border-[#E6E2D8] bg-white p-5 shadow-xs">
         {inputMode === "structured" ? (
           <>
             <div className="mb-3 flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">
                 Supplier Quotes ({quotes.length})
               </span>
               <button
                 type="button"
                 onClick={addVendorCard}
-                className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-200 hover:border-cyan-500/60"
+                className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#D6D1C6] bg-white px-2.5 py-1 text-xs font-medium text-[#171614] hover:border-[#1842B6] hover:text-[#1842B6]"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Add Vendor
@@ -275,27 +275,27 @@ export default function QuoteComparisonTool() {
               {quotes.map((q, idx) => (
                 <div
                   key={idx}
-                  className="space-y-2.5 rounded-xl border border-slate-800 bg-slate-950/70 p-4"
+                  className="space-y-2.5 rounded-xl border border-[#E6E2D8] bg-[#FAF9F6] p-4"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <input
                       value={q.vendorName}
                       onChange={(e) => updateQuote(idx, { vendorName: e.target.value })}
-                      className="w-full rounded border border-slate-800 bg-slate-900 px-2 py-1 text-xs font-semibold text-white"
+                      className="w-full rounded border border-[#D6D1C6] bg-white px-2.5 py-1 text-xs font-semibold text-[#171614] focus:border-[#1842B6] focus:outline-none"
                     />
                     {quotes.length > 1 && (
                       <button
                         type="button"
                         onClick={() => removeVendorCard(idx)}
                         aria-label="Remove vendor"
-                        className="cursor-pointer rounded p-1 text-slate-500 hover:text-rose-400"
+                        className="cursor-pointer rounded p-1 text-[#A8A29E] hover:bg-[#FEF2F2] hover:text-[#B91C1C]"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     )}
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-400">
+                  <div className="grid grid-cols-2 gap-2 text-[11px] font-medium text-[#57534E]">
                     <label>
                       Currency
                       <select
@@ -303,7 +303,7 @@ export default function QuoteComparisonTool() {
                         onChange={(e) =>
                           updateQuote(idx, { currency: e.target.value as SupportedCurrency })
                         }
-                        className="mt-1 w-full rounded border border-slate-800 bg-slate-900 px-2 py-1 font-mono text-xs text-cyan-300"
+                        className="mt-1 w-full rounded border border-[#D6D1C6] bg-white px-2 py-1 font-mono text-xs font-semibold text-[#1842B6]"
                       >
                         {CURRENCIES.map((c) => (
                           <option key={c} value={c}>
@@ -322,7 +322,7 @@ export default function QuoteComparisonTool() {
                         onChange={(e) =>
                           updateQuote(idx, { pricePerPack: Number(e.target.value) })
                         }
-                        className="mt-1 w-full rounded border border-slate-800 bg-slate-900 px-2 py-1 font-mono text-xs text-white"
+                        className="mt-1 w-full rounded border border-[#D6D1C6] bg-white px-2 py-1 font-mono text-xs text-[#171614]"
                       />
                     </label>
                     <label>
@@ -334,7 +334,7 @@ export default function QuoteComparisonTool() {
                         onChange={(e) =>
                           updateQuote(idx, { unitsPerPack: Number(e.target.value) })
                         }
-                        className="mt-1 w-full rounded border border-slate-800 bg-slate-900 px-2 py-1 font-mono text-xs text-white"
+                        className="mt-1 w-full rounded border border-[#D6D1C6] bg-white px-2 py-1 font-mono text-xs text-[#171614]"
                       />
                     </label>
                     <label>
@@ -344,7 +344,7 @@ export default function QuoteComparisonTool() {
                         min={1}
                         value={q.packsQuoted}
                         onChange={(e) => updateQuote(idx, { packsQuoted: Number(e.target.value) })}
-                        className="mt-1 w-full rounded border border-slate-800 bg-slate-900 px-2 py-1 font-mono text-xs text-white"
+                        className="mt-1 w-full rounded border border-[#D6D1C6] bg-white px-2 py-1 font-mono text-xs text-[#171614]"
                       />
                     </label>
                     <label>
@@ -356,7 +356,7 @@ export default function QuoteComparisonTool() {
                         onChange={(e) =>
                           updateQuote(idx, { freightTotal: Number(e.target.value) })
                         }
-                        className="mt-1 w-full rounded border border-slate-800 bg-slate-900 px-2 py-1 font-mono text-xs text-white"
+                        className="mt-1 w-full rounded border border-[#D6D1C6] bg-white px-2 py-1 font-mono text-xs text-[#171614]"
                       />
                     </label>
                     <label>
@@ -369,7 +369,7 @@ export default function QuoteComparisonTool() {
                         onChange={(e) =>
                           updateQuote(idx, { dutyAndHandlingPct: Number(e.target.value) })
                         }
-                        className="mt-1 w-full rounded border border-slate-800 bg-slate-900 px-2 py-1 font-mono text-xs text-white"
+                        className="mt-1 w-full rounded border border-[#D6D1C6] bg-white px-2 py-1 font-mono text-xs text-[#171614]"
                       />
                     </label>
                     <label>
@@ -381,7 +381,7 @@ export default function QuoteComparisonTool() {
                         onChange={(e) =>
                           updateQuote(idx, { leadTimeDays: Number(e.target.value) })
                         }
-                        className="mt-1 w-full rounded border border-slate-800 bg-slate-900 px-2 py-1 font-mono text-xs text-white"
+                        className="mt-1 w-full rounded border border-[#D6D1C6] bg-white px-2 py-1 font-mono text-xs text-[#171614]"
                       />
                     </label>
                     <label>
@@ -389,7 +389,7 @@ export default function QuoteComparisonTool() {
                       <input
                         value={q.paymentTerms}
                         onChange={(e) => updateQuote(idx, { paymentTerms: e.target.value })}
-                        className="mt-1 w-full rounded border border-slate-800 bg-slate-900 px-2 py-1 text-xs text-white"
+                        className="mt-1 w-full rounded border border-[#D6D1C6] bg-white px-2 py-1 text-xs text-[#171614]"
                       />
                     </label>
                   </div>
@@ -399,14 +399,14 @@ export default function QuoteComparisonTool() {
           </>
         ) : (
           <div className="space-y-2">
-            <label className="block text-xs font-medium text-slate-400">
+            <label className="block text-xs font-medium text-[#57534E]">
               Paste 1 vendor quote per line (any currency, pack size, freight, duty, lead time):
             </label>
             <textarea
               value={rawQuotesText}
               onChange={(e) => setRawQuotesText(e.target.value)}
               rows={5}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 font-mono text-xs leading-relaxed text-slate-200 focus:border-cyan-400 focus:outline-none"
+              className="w-full rounded-lg border border-[#D6D1C6] bg-[#FAF9F6] p-3 font-mono text-xs leading-relaxed text-[#171614] focus:border-[#1842B6] focus:bg-white focus:outline-none"
             />
           </div>
         )}
@@ -415,7 +415,7 @@ export default function QuoteComparisonTool() {
           <button
             onClick={() => runComparison()}
             disabled={loading}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:opacity-50"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#1842B6] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#123494] disabled:opacity-50"
           >
             <Scale className="h-4 w-4" />
             {loading ? "Normalizing Quotes..." : `Normalize & Compare in ${baseCurrency}`}
@@ -424,63 +424,56 @@ export default function QuoteComparisonTool() {
       </div>
 
       {error && (
-        <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-200">
+        <div className="rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-4 text-sm text-[#991B1B]">
           <strong>Comparison Error:</strong> {error}
         </div>
       )}
 
       {report && (
         <>
-          {/* Winner KPI Strip */}
           <section className="grid gap-4 md:grid-cols-3">
-            <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-5 md:col-span-2">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-300">
+            <div className="rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] p-5 md:col-span-2">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#065F46]">
                 <Award className="h-4 w-4" />
                 Recommended Award Winner (Score: {report.quotes[0].weightedScore}/100)
               </div>
-              <div className="mt-1.5 text-2xl font-bold text-white">{report.winnerVendor}</div>
-              <div className="mt-1 font-mono text-sm text-emerald-200">
-                Landed Cost: {report.baseCurrency}{" "}
-                {report.quotes[0].landedCostPerUnitBase.toFixed(2)} / EA &bull; Total:{" "}
-                {report.baseCurrency}{" "}
-                {report.quotes[0].totalLandedCostBase.toLocaleString("en-US", {
-                  minimumFractionDigits: 2,
-                })}{" "}
-                &bull; {report.quotes[0].input.leadTimeDays} days &bull;{" "}
+              <div className="mt-1.5 text-2xl font-bold text-[#171614]">{report.winnerVendor}</div>
+              <div className="mt-1 font-mono text-sm font-medium text-[#065F46]">
+                Landed Cost: {report.baseCurrency} {fmt(report.quotes[0].landedCostPerUnitBase)} / EA &bull; Total:{" "}
+                {report.baseCurrency} {fmt(report.quotes[0].totalLandedCostBase)} &bull;{" "}
+                {report.quotes[0].input.leadTimeDays} days &bull;{" "}
                 {report.quotes[0].input.paymentTerms}
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
-              <div className="flex items-center gap-1.5 text-xs font-medium text-slate-400">
-                <TrendingDown className="h-4 w-4 text-cyan-400" />
+            <div className="rounded-xl border border-[#E6E2D8] bg-white p-5">
+              <div className="flex items-center gap-1.5 text-xs font-medium text-[#78716C]">
+                <TrendingDown className="h-4 w-4 text-[#1842B6]" />
                 Max Landed Savings vs. Highest
               </div>
-              <div className="mt-1.5 text-2xl font-bold text-cyan-300">
-                {report.baseCurrency}{" "}
-                {report.maxSavingsBase.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+              <div className="mt-1.5 text-2xl font-bold text-[#1842B6]">
+                {report.baseCurrency} {fmt(report.maxSavingsBase)}
               </div>
-              <div className="mt-1 text-xs text-emerald-400">
+              <div className="mt-1 text-xs font-medium text-[#154D3A]">
                 {report.maxSavingsPct.toFixed(1)}% lower unit cost &bull; Fastest:{" "}
                 {report.fastestDeliveryVendor}
               </div>
             </div>
           </section>
 
-          {/* Normalized Side-by-Side Comparison Table */}
-          <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/70">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 px-5 py-3.5">
+          <div className="overflow-x-auto rounded-xl border border-[#E6E2D8] bg-white shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFECE4] px-5 py-3.5">
               <div>
-                <h3 className="text-sm font-semibold text-white">
+                <h3 className="text-sm font-semibold text-[#171614]">
                   Normalized Landed Cost Comparison ({report.baseCurrency})
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#78716C]">
                   Weighted ranking: 65% Landed Cost / EA &bull; 20% Lead Time &bull; 15% Payment Terms
                 </p>
               </div>
               <button
                 onClick={downloadComparisonCsv}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-cyan-300 hover:bg-slate-700"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#D6D1C6] bg-white px-3 py-1.5 text-xs font-semibold text-[#1842B6] hover:border-[#1842B6]"
               >
                 <Download className="h-3.5 w-3.5" />
                 Export CSV
@@ -489,7 +482,7 @@ export default function QuoteComparisonTool() {
 
             <table className="w-full min-w-[780px] border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-800 bg-slate-950/70 text-[11px] uppercase tracking-wider text-slate-400">
+                <tr className="border-b border-[#E6E2D8] bg-[#FAF9F6] text-[11px] uppercase tracking-wider text-[#57534E]">
                   <th className="px-4 py-3">Rank &amp; Vendor</th>
                   <th className="px-4 py-3">Original Quote</th>
                   <th className="px-4 py-3 text-right">Base Units</th>
@@ -500,32 +493,32 @@ export default function QuoteComparisonTool() {
                   <th className="px-4 py-3 text-right">Score</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/80">
+              <tbody className="divide-y divide-[#EFECE4]">
                 {report.quotes.map((q) => {
                   const barPct = Math.round((q.landedCostPerUnitBase / maxUnitCost) * 100);
                   return (
-                    <tr key={q.id} className={q.rank === 1 ? "bg-emerald-500/5" : ""}>
+                    <tr key={q.id} className={q.rank === 1 ? "bg-[#ECFDF5]/45" : ""}>
                       <td className="px-4 py-3.5">
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2.5">
                           <span
                             className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold ${
                               q.rank === 1
-                                ? "bg-emerald-500 text-slate-950"
-                                : "bg-slate-800 text-slate-300"
+                                ? "bg-[#154D3A] text-white"
+                                : "bg-[#F4F1EA] text-[#57534E]"
                             }`}
                           >
                             #{q.rank}
                           </span>
                           <div>
-                            <div className="font-semibold text-white">{q.input.vendorName}</div>
+                            <div className="font-semibold text-[#171614]">{q.input.vendorName}</div>
                             <div className="mt-1 flex flex-wrap gap-1">
                               {q.badges.map((b) => (
                                 <span
                                   key={b}
-                                  className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${
+                                  className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
                                     b === "Recommended Award"
-                                      ? "bg-emerald-500/20 text-emerald-300"
-                                      : "bg-slate-800 text-slate-300"
+                                      ? "border border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46]"
+                                      : "border border-[#E6E2D8] bg-[#FAF9F6] text-[#57534E]"
                                   }`}
                                 >
                                   {b}
@@ -535,49 +528,46 @@ export default function QuoteComparisonTool() {
                           </div>
                         </div>
                       </td>
-                      <td className="px-4 py-3.5 font-mono text-slate-300">
+                      <td className="px-4 py-3.5 font-mono text-[#44403C]">
                         <div>
-                          {q.input.currency} {q.input.pricePerPack.toFixed(2)} / {q.input.packLabel}
+                          {q.input.currency} {fmt(q.input.pricePerPack)} / {q.input.packLabel}
                         </div>
-                        <div className="text-[11px] text-slate-500">
+                        <div className="text-[11px] text-[#78716C]">
                           FX 1 {q.input.currency} = {q.fxRateToBase} {report.baseCurrency}
                         </div>
                       </td>
-                      <td className="px-4 py-3.5 text-right font-mono text-slate-200">
+                      <td className="px-4 py-3.5 text-right font-mono text-[#171614]">
                         {q.totalBaseUnits.toLocaleString()} EA
                       </td>
-                      <td className="px-4 py-3.5 text-right font-mono text-slate-300">
-                        {report.baseCurrency} {(q.freightInBase + q.dutyInBase).toFixed(2)}
+                      <td className="px-4 py-3.5 text-right font-mono text-[#57534E]">
+                        {report.baseCurrency} {fmt(q.freightInBase + q.dutyInBase)}
                       </td>
                       <td className="px-4 py-3.5 text-right">
-                        <div className="font-mono text-sm font-bold text-cyan-300">
-                          {report.baseCurrency} {q.landedCostPerUnitBase.toFixed(2)}
+                        <div className="font-mono text-sm font-bold text-[#1842B6]">
+                          {report.baseCurrency} {fmt(q.landedCostPerUnitBase)}
                         </div>
-                        <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                        <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#EFECE4]">
                           <div
                             className={`h-full rounded-full ${
-                              q.rank === 1 ? "bg-emerald-400" : "bg-cyan-500/70"
+                              q.rank === 1 ? "bg-[#154D3A]" : "bg-[#1842B6]/65"
                             }`}
                             style={{ width: `${barPct}%` }}
                           />
                         </div>
                       </td>
-                      <td className="px-4 py-3.5 text-right font-mono font-semibold text-white">
-                        {report.baseCurrency}{" "}
-                        {q.totalLandedCostBase.toLocaleString("en-US", {
-                          minimumFractionDigits: 2,
-                        })}
+                      <td className="px-4 py-3.5 text-right font-mono font-semibold text-[#171614]">
+                        {report.baseCurrency} {fmt(q.totalLandedCostBase)}
                         {q.savingsPctVsHighest > 0 && (
-                          <div className="text-[10px] font-normal text-emerald-400">
+                          <div className="text-[10px] font-medium text-[#154D3A]">
                             Save {q.savingsPctVsHighest.toFixed(1)}%
                           </div>
                         )}
                       </td>
-                      <td className="px-4 py-3.5 text-slate-300">
-                        <div>{q.input.leadTimeDays} days</div>
-                        <div className="text-[11px] text-slate-400">{q.input.paymentTerms}</div>
+                      <td className="px-4 py-3.5 text-[#44403C]">
+                        <div className="font-medium">{q.input.leadTimeDays} days</div>
+                        <div className="text-[11px] text-[#78716C]">{q.input.paymentTerms}</div>
                       </td>
-                      <td className="px-4 py-3.5 text-right font-mono text-sm font-bold text-white">
+                      <td className="px-4 py-3.5 text-right font-mono text-sm font-bold text-[#171614]">
                         {q.weightedScore}
                       </td>
                     </tr>
@@ -587,35 +577,36 @@ export default function QuoteComparisonTool() {
             </table>
           </div>
 
-          {/* Award Justification Memo */}
-          <div className="rounded-xl border border-slate-700 bg-slate-950 p-5">
+          <div className="rounded-xl border border-[#E6E2D8] bg-white p-5 shadow-xs">
             <div className="mb-2.5 flex items-center justify-between gap-2">
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#154D3A]">
                   Management Award Justification Memo
                 </div>
-                <div className="text-xs text-slate-400">
+                <div className="text-xs text-[#78716C]">
                   Ready to paste into SAP PR/PO approval notes or management email
                 </div>
               </div>
               <button
                 onClick={copyMemo}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-700"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#D6D1C6] bg-white px-3 py-1.5 text-xs font-medium text-[#171614] shadow-xs hover:border-[#171614]"
               >
                 {copiedMemo ? (
                   <>
-                    <ClipboardCheck className="h-3.5 w-3.5 text-emerald-400" />
+                    <ClipboardCheck className="h-3.5 w-3.5 text-[#154D3A]" />
                     Copied Memo!
                   </>
                 ) : (
                   <>
-                    <ClipboardCopy className="h-3.5 w-3.5" />
+                    <ClipboardCopy className="h-3.5 w-3.5 text-[#57534E]" />
                     Copy Memo
                   </>
                 )}
               </button>
             </div>
-            <p className="text-sm leading-relaxed text-slate-200">{report.awardMemo}</p>
+            <p className="rounded-lg border border-[#EAE6DD] bg-[#FAF9F6] p-3.5 text-sm leading-relaxed text-[#292524]">
+              {report.awardMemo}
+            </p>
           </div>
         </>
       )}

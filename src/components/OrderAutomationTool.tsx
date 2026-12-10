@@ -18,6 +18,8 @@ import {
 import { SAMPLE_ORDERS } from "@/lib/order-automation";
 import type { ErpDraftLine, ErpOrderDraft } from "@/lib/order-automation";
 
+const fmt = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
 function recalcDraft(draft: ErpOrderDraft): ErpOrderDraft {
   const lines: ErpDraftLine[] = draft.lines.map((line, i) => {
     const quantity = Math.max(0, Number(line.quantity) || 0);
@@ -213,10 +215,10 @@ export default function OrderAutomationTool() {
       `LINE | SKU | DESCRIPTION | QTY | UOM | UNIT PRICE | LINE TOTAL`,
       ...draft.lines.map(
         (l) =>
-          `${l.lineNo} | ${l.sku} | ${l.description} | ${l.quantity} | ${l.uom} | ${draft.currency} ${l.unitPrice.toFixed(2)} | ${draft.currency} ${l.lineTotal.toFixed(2)}`
+          `${l.lineNo} | ${l.sku} | ${l.description} | ${l.quantity} | ${l.uom} | ${draft.currency} ${fmt(l.unitPrice)} | ${draft.currency} ${fmt(l.lineTotal)}`
       ),
       ``,
-      `GRAND TOTAL: ${draft.currency} ${draft.grandTotal.toFixed(2)} (${draft.totalUnits} total units across ${draft.totalLines} lines)`,
+      `GRAND TOTAL: ${draft.currency} ${fmt(draft.grandTotal)} (${draft.totalUnits.toLocaleString()} total units across ${draft.totalLines} lines)`,
     ].join("\n");
     navigator.clipboard.writeText(sheet);
     setCopiedType("sheet");
@@ -224,16 +226,15 @@ export default function OrderAutomationTool() {
   }
 
   return (
-    <div className="space-y-6">
-      {/* Header Bar */}
-      <div className="flex flex-col gap-4 rounded-xl border border-slate-800 bg-slate-900/60 p-5 lg:flex-row lg:items-center lg:justify-between">
+    <div className="space-y-5">
+      {/* Header Card */}
+      <div className="flex flex-col gap-4 rounded-xl border border-[#E6E2D8] bg-white p-5 shadow-xs lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-white">
-            Order Automation (WhatsApp, Excel / CSV &amp; PDF &rarr; SAP ERP Drafts)
+          <h2 className="text-lg font-semibold text-[#171614]">
+            Order Automation (WhatsApp, Excel / CSV &amp; PDF &rarr; SAP Drafts)
           </h2>
-          <p className="mt-1 text-sm text-slate-400">
-            Convert messy store WhatsApp orders, supplier spreadsheets (.xlsx/.csv), or PDF/email
-            requests into validated, editable SAP ME21N / VA01 drafts with UOM normalization.
+          <p className="mt-1 text-sm text-[#57534E]">
+            Turn messy WhatsApp restock messages, uploaded .xlsx/.csv spreadsheets, or PDF/email requests into clean, editable SAP ME21N / VA01 drafts.
           </p>
         </div>
 
@@ -241,7 +242,7 @@ export default function OrderAutomationTool() {
           <button
             onClick={() => loadSample("whatsapp")}
             disabled={loading}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-cyan-500 px-3.5 py-2 text-xs font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:opacity-50"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#1842B6] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#123494] disabled:opacity-50"
           >
             <MessageSquare className="h-3.5 w-3.5" />
             WhatsApp Sample
@@ -249,44 +250,44 @@ export default function OrderAutomationTool() {
           <button
             onClick={() => loadSample("csv")}
             disabled={loading}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-slate-500"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#D6D1C6] bg-white px-3.5 py-2 text-xs font-medium text-[#171614] transition hover:border-[#154D3A] hover:text-[#154D3A]"
           >
-            <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-400" />
+            <FileSpreadsheet className="h-3.5 w-3.5 text-[#154D3A]" />
             Excel/CSV Sample
           </button>
           <button
             onClick={() => loadSample("email")}
             disabled={loading}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-slate-500"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#D6D1C6] bg-white px-3.5 py-2 text-xs font-medium text-[#171614] transition hover:border-[#C84B24] hover:text-[#C84B24]"
           >
-            <FileText className="h-3.5 w-3.5 text-amber-400" />
+            <FileText className="h-3.5 w-3.5 text-[#C84B24]" />
             Email/PDF Sample
           </button>
         </div>
       </div>
 
       {error && (
-        <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-200">
+        <div className="rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-4 text-sm text-[#991B1B]">
           <strong>Extraction Error:</strong> {error}
         </div>
       )}
 
       {/* Split Workspace */}
-      <div className="grid gap-6 lg:grid-cols-12">
-        {/* Left: Input & File Upload */}
-        <div className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/60 p-5 lg:col-span-5">
+      <div className="grid gap-5 lg:grid-cols-12">
+        {/* Left: Input & Upload */}
+        <div className="space-y-4 rounded-xl border border-[#E6E2D8] bg-white p-5 shadow-xs lg:col-span-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              1. Order Source Input
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">
+              1. Order Input
             </span>
-            <div className="flex rounded-lg border border-slate-800 bg-slate-950 p-0.5 text-xs">
+            <div className="flex rounded-lg border border-[#E6E2D8] bg-[#FAF9F6] p-0.5 text-xs">
               <button
                 type="button"
                 onClick={() => setTargetDocType("ME21N_PO")}
                 className={`cursor-pointer rounded-md px-2.5 py-1 font-mono font-semibold transition ${
                   targetDocType === "ME21N_PO"
-                    ? "bg-cyan-500 text-slate-950"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-[#1842B6] text-white"
+                    : "text-[#57534E] hover:text-[#171614]"
                 }`}
               >
                 ME21N PO
@@ -296,8 +297,8 @@ export default function OrderAutomationTool() {
                 onClick={() => setTargetDocType("VA01_SO")}
                 className={`cursor-pointer rounded-md px-2.5 py-1 font-mono font-semibold transition ${
                   targetDocType === "VA01_SO"
-                    ? "bg-cyan-500 text-slate-950"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-[#1842B6] text-white"
+                    : "text-[#57534E] hover:text-[#171614]"
                 }`}
               >
                 VA01 Sales
@@ -305,16 +306,15 @@ export default function OrderAutomationTool() {
             </div>
           </div>
 
-          {/* File Upload Zone */}
-          <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-slate-950/60 px-4 py-4 text-center transition hover:border-cyan-500/60 hover:bg-slate-950">
-            <Upload className="h-5 w-5 text-cyan-400" />
-            <span className="mt-1.5 text-xs font-medium text-slate-200">
+          <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#CBC4B6] bg-[#FAF9F6] px-4 py-4 text-center transition hover:border-[#1842B6] hover:bg-[#EFF4FF]/40">
+            <Upload className="h-5 w-5 text-[#1842B6]" />
+            <span className="mt-1.5 text-xs font-semibold text-[#171614]">
               {uploadedFileName
                 ? `Uploaded: ${uploadedFileName}`
                 : "Upload Real Excel (.xlsx), CSV (.csv), PDF (.pdf), or TXT"}
             </span>
-            <span className="mt-0.5 text-[11px] text-slate-500">
-              Or paste a WhatsApp / email message below
+            <span className="mt-0.5 text-[11px] text-[#78716C]">
+              Or paste a WhatsApp / email order message below
             </span>
             <input
               type="file"
@@ -324,7 +324,6 @@ export default function OrderAutomationTool() {
             />
           </label>
 
-          {/* Channel Selector */}
           <div className="flex gap-1.5 text-xs">
             {(["WhatsApp", "Excel / CSV", "PDF / Email"] as const).map((ch) => (
               <button
@@ -333,8 +332,8 @@ export default function OrderAutomationTool() {
                 onClick={() => setSourceChannel(ch)}
                 className={`flex-1 cursor-pointer rounded-md border py-1.5 font-medium transition ${
                   sourceChannel === ch
-                    ? "border-cyan-500/50 bg-cyan-500/15 text-cyan-300"
-                    : "border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-200"
+                    ? "border-[#1842B6] bg-[#EFF4FF] text-[#1842B6]"
+                    : "border-[#E6E2D8] bg-white text-[#57534E] hover:text-[#171614]"
                 }`}
               >
                 {ch}
@@ -347,47 +346,48 @@ export default function OrderAutomationTool() {
             onChange={(e) => setRawText(e.target.value)}
             rows={11}
             placeholder="Paste WhatsApp order text, email PO request, or CSV lines..."
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 p-3 font-mono text-xs leading-relaxed text-slate-200 focus:border-cyan-400 focus:outline-none"
+            className="w-full rounded-lg border border-[#D6D1C6] bg-[#FAF9F6] p-3 font-mono text-xs leading-relaxed text-[#171614] focus:border-[#1842B6] focus:bg-white focus:outline-none"
           />
 
           <button
             onClick={() => runExtraction()}
             disabled={loading}
-            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-cyan-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:opacity-50"
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#1842B6] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#123494] disabled:opacity-50"
           >
             <Sparkles className="h-4 w-4" />
-            {loading ? "Extracting Structured SAP Draft..." : `Generate ${targetDocType === "VA01_SO" ? "VA01 Sales Order" : "ME21N Purchase Order"} Draft`}
+            {loading
+              ? "Extracting Structured SAP Draft..."
+              : `Convert to ${targetDocType === "VA01_SO" ? "VA01 Sales Order" : "ME21N Purchase Order"} Draft`}
           </button>
         </div>
 
         {/* Right: Editable SAP ERP Draft */}
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5 lg:col-span-7">
+        <div className="rounded-xl border border-[#E6E2D8] bg-white p-5 shadow-xs lg:col-span-7">
           {!draft ? (
-            <div className="flex h-full min-h-[360px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-800 bg-slate-950/40 p-8 text-center">
-              <FileText className="h-10 w-10 text-slate-600" />
-              <h3 className="mt-3 text-base font-semibold text-white">
-                Ready to generate your SAP ERP draft
+            <div className="flex h-full min-h-[360px] flex-col items-center justify-center rounded-xl border border-dashed border-[#E6E2D8] bg-[#FAF9F6] p-8 text-center">
+              <FileText className="h-10 w-10 text-[#A8A29E]" />
+              <h3 className="mt-3 text-base font-semibold text-[#171614]">
+                Ready to create your SAP ERP draft
               </h3>
-              <p className="mt-1.5 max-w-md text-sm text-slate-400">
+              <p className="mt-1.5 max-w-md text-sm text-[#57534E]">
                 Click <strong>WhatsApp Sample</strong>, <strong>Excel/CSV Sample</strong>, or{" "}
-                <strong>Generate Draft</strong> on the left to extract normalized SKUs, SAP UOMs,
-                and editable line items — ready to export as SAP CSV or JSON.
+                <strong>Convert to Draft</strong> on the left to extract normalized SKUs, SAP UOMs,
+                and editable line items ready to export as SAP CSV or JSON.
               </p>
             </div>
           ) : (
             <div className="space-y-4">
-              {/* Draft Header */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFECE4] pb-4">
                 <div>
-                  <div className="flex shrink-0 flex-wrap items-center gap-2">
-                    <span className="rounded bg-cyan-500/15 px-2 py-0.5 font-mono text-xs font-bold text-cyan-300 border border-cyan-500/30">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded border border-[#D6E2FF] bg-[#EFF4FF] px-2 py-0.5 font-mono text-xs font-bold text-[#1842B6]">
                       SAP {draft.sapTcode}
                     </span>
                     <span
                       className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-semibold ${
                         draft.readinessStatus === "READY_FOR_ERP"
-                          ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/40"
-                          : "bg-amber-500/15 text-amber-300 border border-amber-500/40"
+                          ? "border border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46]"
+                          : "border border-[#FDE68A] bg-[#FFFBEB] text-[#92400E]"
                       }`}
                     >
                       {draft.readinessStatus === "READY_FOR_ERP" ? (
@@ -397,53 +397,52 @@ export default function OrderAutomationTool() {
                       )}
                       {draft.readinessStatus === "READY_FOR_ERP" ? "Ready for ERP" : "Needs Review"}
                     </span>
-                    <span className="font-mono text-[11px] text-slate-400">
+                    <span className="font-mono text-[11px] text-[#78716C]">
                       via {draft.extractionMode === "live-gemini" ? "Gemini 2.5 Flash" : "Deterministic Parser"}
                     </span>
                   </div>
-                  <h3 className="mt-1.5 text-lg font-bold text-white">{draft.partnerName}</h3>
+                  <h3 className="mt-1.5 text-lg font-bold text-[#171614]">{draft.partnerName}</h3>
                 </div>
 
                 <div className="text-right">
-                  <div className="text-xs text-slate-400">Draft Grand Total</div>
-                  <div className="font-mono text-2xl font-bold text-emerald-300">
-                    {draft.currency}{" "}
-                    {draft.grandTotal.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                  <div className="text-xs text-[#78716C]">Draft Grand Total</div>
+                  <div className="font-mono text-2xl font-bold text-[#154D3A]">
+                    {draft.currency} {fmt(draft.grandTotal)}
                   </div>
-                  <div className="text-[11px] text-slate-400">
-                    {draft.totalLines} lines &bull; {draft.totalUnits} total units
+                  <div className="text-[11px] text-[#78716C]">
+                    {draft.totalLines} lines &bull; {draft.totalUnits.toLocaleString()} total units
                   </div>
                 </div>
               </div>
 
               {/* Editable Header Metadata */}
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                <label className="text-[11px] text-slate-400">
+                <label className="text-[11px] font-medium text-[#57534E]">
                   Partner
                   <input
                     value={draft.partnerName}
                     onChange={(e) => setDraft({ ...draft, partnerName: e.target.value })}
-                    className="mt-1 w-full rounded border border-slate-800 bg-slate-950 px-2.5 py-1 text-xs text-white"
+                    className="mt-1 w-full rounded border border-[#D6D1C6] bg-white px-2.5 py-1 text-xs text-[#171614] focus:border-[#1842B6] focus:outline-none"
                   />
                 </label>
-                <label className="text-[11px] text-slate-400">
+                <label className="text-[11px] font-medium text-[#57534E]">
                   Plant / Site
                   <input
                     value={draft.plantCode}
                     onChange={(e) => setDraft({ ...draft, plantCode: e.target.value })}
-                    className="mt-1 w-full rounded border border-slate-800 bg-slate-950 px-2.5 py-1 font-mono text-xs text-white"
+                    className="mt-1 w-full rounded border border-[#D6D1C6] bg-white px-2.5 py-1 font-mono text-xs text-[#171614] focus:border-[#1842B6] focus:outline-none"
                   />
                 </label>
-                <label className="text-[11px] text-slate-400">
+                <label className="text-[11px] font-medium text-[#57534E]">
                   Delivery Date
                   <input
                     type="date"
                     value={draft.requestedDeliveryDate}
                     onChange={(e) => setDraft({ ...draft, requestedDeliveryDate: e.target.value })}
-                    className="mt-1 w-full rounded border border-slate-800 bg-slate-950 px-2.5 py-1 font-mono text-xs text-white"
+                    className="mt-1 w-full rounded border border-[#D6D1C6] bg-white px-2.5 py-1 font-mono text-xs text-[#171614] focus:border-[#1842B6] focus:outline-none"
                   />
                 </label>
-                <label className="text-[11px] text-slate-400">
+                <label className="text-[11px] font-medium text-[#57534E]">
                   Currency / Terms
                   <div className="mt-1 flex gap-1">
                     <input
@@ -451,22 +450,21 @@ export default function OrderAutomationTool() {
                       onChange={(e) =>
                         setDraft({ ...draft, currency: e.target.value.toUpperCase() })
                       }
-                      className="w-16 rounded border border-slate-800 bg-slate-950 px-2 py-1 font-mono text-xs text-white"
+                      className="w-16 rounded border border-[#D6D1C6] bg-white px-2 py-1 font-mono text-xs text-[#171614] focus:border-[#1842B6] focus:outline-none"
                     />
                     <input
                       value={draft.paymentTerms}
                       onChange={(e) => setDraft({ ...draft, paymentTerms: e.target.value })}
-                      className="w-full rounded border border-slate-800 bg-slate-950 px-2 py-1 text-xs text-white"
+                      className="w-full rounded border border-[#D6D1C6] bg-white px-2 py-1 text-xs text-[#171614] focus:border-[#1842B6] focus:outline-none"
                     />
                   </div>
                 </label>
               </div>
 
-              {/* Validation Warnings */}
               {draft.validationAlerts.length > 0 && (
-                <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
+                <div className="rounded-lg border border-[#FDE68A] bg-[#FFFBEB] p-3 text-xs text-[#92400E]">
                   <div className="font-semibold">Pre-Posting SAP Checks (edit directly below to clear):</div>
-                  <ul className="mt-1 list-disc pl-4 space-y-0.5">
+                  <ul className="mt-1 list-disc space-y-0.5 pl-4">
                     {draft.validationAlerts.map((a, i) => (
                       <li key={i}>{a}</li>
                     ))}
@@ -475,34 +473,34 @@ export default function OrderAutomationTool() {
               )}
 
               {/* Editable Line Items Table */}
-              <div className="overflow-x-auto rounded-lg border border-slate-800">
+              <div className="overflow-x-auto rounded-lg border border-[#E6E2D8]">
                 <table className="w-full min-w-[540px] border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-slate-800 bg-slate-950 text-[11px] uppercase tracking-wider text-slate-400">
-                      <th className="px-2 py-2">Ln</th>
-                      <th className="px-2 py-2">SAP SKU</th>
-                      <th className="px-2 py-2">Description</th>
-                      <th className="px-1.5 py-2 text-right">Qty</th>
-                      <th className="px-1.5 py-2">UOM</th>
-                      <th className="px-1.5 py-2 text-right">Price</th>
-                      <th className="px-2 py-2 text-right">Total</th>
-                      <th className="px-1.5 py-2" />
+                    <tr className="border-b border-[#E6E2D8] bg-[#FAF9F6] text-[11px] uppercase tracking-wider text-[#57534E]">
+                      <th className="px-2 py-2.5">Ln</th>
+                      <th className="px-2 py-2.5">SAP SKU</th>
+                      <th className="px-2 py-2.5">Description</th>
+                      <th className="px-1.5 py-2.5 text-right">Qty</th>
+                      <th className="px-1.5 py-2.5">UOM</th>
+                      <th className="px-1.5 py-2.5 text-right">Price</th>
+                      <th className="px-2 py-2.5 text-right">Total</th>
+                      <th className="px-1.5 py-2.5" />
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/80 bg-slate-950/40">
+                  <tbody className="divide-y divide-[#EFECE4] bg-white">
                     {draft.lines.map((line, idx) => {
                       const hasWarn = line.warnings.length > 0;
                       return (
-                        <tr key={idx} className={hasWarn ? "bg-amber-500/5" : ""}>
-                          <td className="px-2 py-2 font-mono text-slate-400">{line.lineNo}</td>
+                        <tr key={idx} className={hasWarn ? "bg-[#FFFBEB]/60" : ""}>
+                          <td className="px-2 py-2 font-mono text-[#78716C]">{line.lineNo}</td>
                           <td className="px-1.5 py-1.5">
                             <input
                               value={line.sku}
                               onChange={(e) => updateLine(idx, { sku: e.target.value })}
-                              className={`w-[86px] rounded border bg-slate-900 px-1.5 py-1 font-mono text-xs ${
+                              className={`w-[86px] rounded border px-1.5 py-1 font-mono text-xs focus:outline-none ${
                                 !line.sku || line.sku === "TBD-LOOKUP"
-                                  ? "border-amber-500/60 text-amber-200"
-                                  : "border-slate-800 text-cyan-300"
+                                  ? "border-[#F59E0B] bg-[#FFFBEB] font-semibold text-[#92400E]"
+                                  : "border-[#E6E2D8] bg-[#FAF9F6] font-medium text-[#1842B6]"
                               }`}
                             />
                           </td>
@@ -510,10 +508,10 @@ export default function OrderAutomationTool() {
                             <input
                               value={line.description}
                               onChange={(e) => updateLine(idx, { description: e.target.value })}
-                              className="w-full min-w-[140px] rounded border border-slate-800 bg-slate-900 px-2 py-1 text-xs text-white"
+                              className="w-full min-w-[140px] rounded border border-[#E6E2D8] bg-white px-2 py-1 text-xs text-[#171614] focus:border-[#1842B6] focus:outline-none"
                             />
                             {hasWarn && (
-                              <div className="mt-0.5 text-[10px] text-amber-300">
+                              <div className="mt-0.5 text-[10px] font-medium text-[#B45309]">
                                 {line.warnings.join(" · ")}
                               </div>
                             )}
@@ -526,7 +524,7 @@ export default function OrderAutomationTool() {
                               onChange={(e) =>
                                 updateLine(idx, { quantity: Number(e.target.value) })
                               }
-                              className="w-14 rounded border border-slate-800 bg-slate-900 px-1.5 py-1 text-right font-mono text-xs text-white"
+                              className="w-14 rounded border border-[#E6E2D8] bg-white px-1.5 py-1 text-right font-mono text-xs text-[#171614]"
                             />
                           </td>
                           <td className="px-1.5 py-1.5">
@@ -535,7 +533,7 @@ export default function OrderAutomationTool() {
                               onChange={(e) =>
                                 updateLine(idx, { uom: e.target.value.toUpperCase() })
                               }
-                              className="w-12 rounded border border-slate-800 bg-slate-900 px-1.5 py-1 font-mono text-xs text-slate-200"
+                              className="w-12 rounded border border-[#E6E2D8] bg-white px-1.5 py-1 font-mono text-xs text-[#171614]"
                             />
                           </td>
                           <td className="px-1.5 py-1.5 text-right">
@@ -547,22 +545,22 @@ export default function OrderAutomationTool() {
                               onChange={(e) =>
                                 updateLine(idx, { unitPrice: Number(e.target.value) })
                               }
-                              className={`w-[68px] rounded border bg-slate-900 px-1.5 py-1 text-right font-mono text-xs ${
+                              className={`w-[68px] rounded border px-1.5 py-1 text-right font-mono text-xs ${
                                 line.unitPrice === 0
-                                  ? "border-amber-500/60 text-amber-200"
-                                  : "border-slate-800 text-white"
+                                  ? "border-[#F59E0B] bg-[#FFFBEB] text-[#92400E]"
+                                  : "border-[#E6E2D8] bg-white text-[#171614]"
                               }`}
                             />
                           </td>
-                          <td className="px-2 py-2 text-right font-mono font-semibold text-emerald-300">
-                            {line.lineTotal.toFixed(2)}
+                          <td className="px-2 py-2 text-right font-mono font-semibold text-[#154D3A]">
+                            {fmt(line.lineTotal)}
                           </td>
                           <td className="px-1.5 py-1.5 text-right">
                             <button
                               type="button"
                               onClick={() => removeLine(idx)}
                               aria-label="Remove line"
-                              className="cursor-pointer rounded p-1 text-slate-500 hover:bg-slate-800 hover:text-rose-400"
+                              className="cursor-pointer rounded p-1 text-[#A8A29E] hover:bg-[#FEF2F2] hover:text-[#B91C1C]"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -578,26 +576,26 @@ export default function OrderAutomationTool() {
                 <button
                   type="button"
                   onClick={addBlankLine}
-                  className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-slate-500 hover:text-white"
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#D6D1C6] bg-white px-3 py-1.5 text-xs font-medium text-[#44403C] hover:border-[#171614] hover:text-[#171614]"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Add Line Item
                 </button>
 
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={copySapSheet}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-700"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#D6D1C6] bg-white px-3 py-1.5 text-xs font-medium text-[#171614] hover:border-[#171614]"
                   >
                     {copiedType === "sheet" ? (
                       <>
-                        <ClipboardCheck className="h-3.5 w-3.5 text-emerald-400" />
+                        <ClipboardCheck className="h-3.5 w-3.5 text-[#154D3A]" />
                         Copied Sheet!
                       </>
                     ) : (
                       <>
-                        <ClipboardCopy className="h-3.5 w-3.5" />
+                        <ClipboardCopy className="h-3.5 w-3.5 text-[#57534E]" />
                         Copy {draft.sapTcode} Sheet
                       </>
                     )}
@@ -605,14 +603,14 @@ export default function OrderAutomationTool() {
                   <button
                     type="button"
                     onClick={copyErpJson}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-800"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#D6D1C6] bg-[#FAF9F6] px-3 py-1.5 text-xs font-medium text-[#44403C] hover:border-[#171614] hover:text-[#171614]"
                   >
                     {copiedType === "json" ? "Copied JSON!" : "Copy JSON"}
                   </button>
                   <button
                     type="button"
                     onClick={downloadSapCsv}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-emerald-400"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#154D3A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0F3B2C]"
                   >
                     <Download className="h-3.5 w-3.5" />
                     Export SAP CSV

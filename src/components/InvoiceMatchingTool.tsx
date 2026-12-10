@@ -24,27 +24,27 @@ import type {
 const STATUS_STYLE: Record<string, { label: string; cls: string }> = {
   APPROVED_3WAY_MATCH: {
     label: "3-Way Match OK",
-    cls: "bg-emerald-500/15 text-emerald-300 border border-emerald-500/40",
+    cls: "bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]",
   },
   BLOCKED_PRICE_VARIANCE: {
     label: "Price Block (PP)",
-    cls: "bg-amber-500/15 text-amber-300 border border-amber-500/40",
+    cls: "bg-[#FFFBEB] text-[#92400E] border border-[#FDE68A]",
   },
   BLOCKED_QTY_VARIANCE: {
     label: "Qty Block (DQ)",
-    cls: "bg-rose-500/15 text-rose-300 border border-rose-500/40",
+    cls: "bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]",
   },
   BLOCKED_MISSING_GRN: {
     label: "Missing GRN",
-    cls: "bg-rose-500/15 text-rose-300 border border-rose-500/40",
+    cls: "bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]",
   },
   BLOCKED_DUPLICATE_INVOICE: {
     label: "Duplicate Inv",
-    cls: "bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/40",
+    cls: "bg-[#FAF5FF] text-[#6B21A8] border border-[#E9D5FF]",
   },
   BLOCKED_BOTH_VARIANCE: {
     label: "PP + DQ Block",
-    cls: "bg-rose-500/15 text-rose-300 border border-rose-500/40",
+    cls: "bg-[#FEF2F2] text-[#991B1B] border border-[#FECACA]",
   },
 };
 
@@ -63,6 +63,8 @@ const EMPTY_CUSTOM_ROW: InvoiceMatchInputRow = {
   invUnitPrice: 128,
   taxRatePct: 5,
 };
+
+const fmt = (n: number) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export default function InvoiceMatchingTool() {
   const [report, setReport] = useState<InvoiceMatchReport | null>(null);
@@ -177,46 +179,45 @@ export default function InvoiceMatchingTool() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Action Bar */}
-      <div className="flex flex-col gap-4 rounded-xl border border-slate-800 bg-slate-900/60 p-5 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-4 rounded-xl border border-[#E6E2D8] bg-white p-5 shadow-xs lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-white">
+          <h2 className="text-lg font-semibold text-[#171614]">
             3-Way Invoice Matching (PO vs. GRN vs. Invoice)
           </h2>
-          <p className="mt-1 text-sm text-slate-400">
-            Deterministically audit SAP ME23N Purchase Orders, MIGO Goods Receipts, and MIRO
-            Supplier Invoices to catch price blocks (PP), over-billing (DQ), missing GRNs, and duplicates.
+          <p className="mt-1 text-sm text-[#57534E]">
+            Compare SAP Purchase Orders (ME23N), Goods Receipts (MIGO), and Supplier Invoices (MIRO) to catch price hikes, overbilling, missing GRNs, and duplicates.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex shrink-0 flex-wrap items-center gap-2.5">
           <button
             onClick={() => runMatch({ useSample: "exceptions" })}
             disabled={loading}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-cyan-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:opacity-50"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-[#1842B6] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#123494] disabled:opacity-50"
           >
             <Play className="h-4 w-4" />
-            {loading ? "Matching..." : "Run GCC Sample Batch"}
+            {loading ? "Matching..." : "Try GCC Sample Batch"}
           </button>
 
           <button
             onClick={() => setShowCustomForm((prev) => !prev)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-cyan-500/60 hover:text-white"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#D6D1C6] bg-white px-3.5 py-2.5 text-sm font-medium text-[#171614] transition hover:border-[#1842B6] hover:text-[#1842B6]"
           >
             <Plus className="h-4 w-4" />
             Test Custom Line
           </button>
 
-          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-slate-500">
-            <Upload className="h-4 w-4" />
+          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#D6D1C6] bg-white px-3.5 py-2.5 text-sm font-medium text-[#171614] transition hover:border-[#171614]">
+            <Upload className="h-4 w-4 text-[#57534E]" />
             Upload CSV
             <input type="file" accept=".csv" onChange={handleCsvUpload} className="hidden" />
           </label>
 
           <a
             href="/api/invoice-match"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2.5 text-xs font-medium text-slate-400 transition hover:text-slate-200"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E6E2D8] bg-[#FAF9F6] px-3 py-2.5 text-xs font-medium text-[#57534E] transition hover:text-[#171614]"
           >
             <FileSpreadsheet className="h-4 w-4" />
             Sample CSV
@@ -225,17 +226,17 @@ export default function InvoiceMatchingTool() {
       </div>
 
       {/* Tolerance Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-800/90 bg-slate-900/40 px-4 py-2.5 text-xs">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="font-medium text-slate-400">MIRO Price Variance Tolerance:</span>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E6E2D8] bg-white px-4 py-2.5 text-xs">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span className="font-medium text-[#57534E]">Price Tolerance (MIRO):</span>
           {[1, 2, 5].map((pct) => (
             <button
               key={pct}
               onClick={() => handleToleranceChange(pct)}
               className={`cursor-pointer rounded-md px-2.5 py-1 font-mono font-semibold transition ${
                 tolerancePct === pct
-                  ? "bg-cyan-500 text-slate-950"
-                  : "border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500"
+                  ? "bg-[#1842B6] text-white"
+                  : "border border-[#E6E2D8] bg-[#FAF9F6] text-[#57534E] hover:border-[#171614]/30 hover:text-[#171614]"
               }`}
             >
               ±{pct}%
@@ -243,17 +244,17 @@ export default function InvoiceMatchingTool() {
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           <button
             onClick={() => runMatch({ useSample: "clean" })}
-            className="cursor-pointer text-slate-400 underline decoration-slate-700 underline-offset-4 hover:text-emerald-300"
+            className="cursor-pointer font-medium text-[#57534E] underline decoration-[#D6D1C6] underline-offset-4 hover:text-[#154D3A]"
           >
             Try Clean Auto-Approve Batch
           </button>
           {report && (
             <button
               onClick={exportAuditCsv}
-              className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-cyan-300 hover:text-cyan-200"
+              className="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-[#1842B6] hover:underline"
             >
               <Download className="h-3.5 w-3.5" />
               Export Audit CSV
@@ -266,80 +267,80 @@ export default function InvoiceMatchingTool() {
       {showCustomForm && (
         <form
           onSubmit={handleTestCustomLine}
-          className="rounded-xl border border-cyan-500/30 bg-slate-900/90 p-5"
+          className="rounded-xl border border-[#B8CCF8] bg-white p-5 shadow-sm"
         >
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-white">
-              Add Custom PO / GRN / Invoice Line for 3-Way Check
+            <h3 className="text-sm font-semibold text-[#171614]">
+              Add Custom PO / GRN / Invoice Line
             </h3>
             <button
               type="button"
               onClick={() => setShowCustomForm(false)}
-              className="cursor-pointer text-xs text-slate-400 hover:text-white"
+              className="cursor-pointer text-xs text-[#78716C] hover:text-[#171614]"
             >
               Cancel
             </button>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <label className="text-xs text-slate-400">
+            <label className="text-xs font-medium text-[#57534E]">
               PO Number (ME23N)
               <input
                 value={customRow.poNumber}
                 onChange={(e) => setCustomRow({ ...customRow, poNumber: e.target.value })}
-                className="mt-1 w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-white"
+                className="mt-1 w-full rounded-md border border-[#D6D1C6] bg-white px-3 py-1.5 text-sm text-[#171614] focus:border-[#1842B6] focus:outline-none"
                 required
               />
             </label>
-            <label className="text-xs text-slate-400">
-              GRN Number (MIGO — leave blank if missing)
+            <label className="text-xs font-medium text-[#57534E]">
+              GRN Number (blank if missing)
               <input
                 value={customRow.grnNumber}
                 onChange={(e) => setCustomRow({ ...customRow, grnNumber: e.target.value })}
-                className="mt-1 w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-white"
+                className="mt-1 w-full rounded-md border border-[#D6D1C6] bg-white px-3 py-1.5 text-sm text-[#171614] focus:border-[#1842B6] focus:outline-none"
               />
             </label>
-            <label className="text-xs text-slate-400">
+            <label className="text-xs font-medium text-[#57534E]">
               Invoice Number (MIRO)
               <input
                 value={customRow.invoiceNumber}
                 onChange={(e) => setCustomRow({ ...customRow, invoiceNumber: e.target.value })}
-                className="mt-1 w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-white"
+                className="mt-1 w-full rounded-md border border-[#D6D1C6] bg-white px-3 py-1.5 text-sm text-[#171614] focus:border-[#1842B6] focus:outline-none"
                 required
               />
             </label>
-            <label className="text-xs text-slate-400">
+            <label className="text-xs font-medium text-[#57534E]">
               Vendor Name
               <input
                 value={customRow.vendorName}
                 onChange={(e) => setCustomRow({ ...customRow, vendorName: e.target.value })}
-                className="mt-1 w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-white"
+                className="mt-1 w-full rounded-md border border-[#D6D1C6] bg-white px-3 py-1.5 text-sm text-[#171614] focus:border-[#1842B6] focus:outline-none"
                 required
               />
             </label>
-            <label className="text-xs text-slate-400">
+            <label className="text-xs font-medium text-[#57534E]">
               Material / SKU
               <input
                 value={customRow.materialCode}
                 onChange={(e) => setCustomRow({ ...customRow, materialCode: e.target.value })}
-                className="mt-1 w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-white"
+                className="mt-1 w-full rounded-md border border-[#D6D1C6] bg-white px-3 py-1.5 text-sm text-[#171614] focus:border-[#1842B6] focus:outline-none"
                 required
               />
             </label>
-            <label className="text-xs text-slate-400 lg:col-span-2">
+            <label className="text-xs font-medium text-[#57534E] lg:col-span-2">
               Item Description
               <input
                 value={customRow.description}
                 onChange={(e) => setCustomRow({ ...customRow, description: e.target.value })}
-                className="mt-1 w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-white"
+                className="mt-1 w-full rounded-md border border-[#D6D1C6] bg-white px-3 py-1.5 text-sm text-[#171614] focus:border-[#1842B6] focus:outline-none"
                 required
               />
             </label>
-            <label className="text-xs text-slate-400">
+            <label className="text-xs font-medium text-[#57534E]">
               Currency
               <select
                 value={customRow.currency}
                 onChange={(e) => setCustomRow({ ...customRow, currency: e.target.value })}
-                className="mt-1 w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-white"
+                className="mt-1 w-full rounded-md border border-[#D6D1C6] bg-white px-3 py-1.5 text-sm text-[#171614] focus:border-[#1842B6] focus:outline-none"
               >
                 {["AED", "QAR", "SAR", "USD", "EUR"].map((c) => (
                   <option key={c} value={c}>
@@ -348,38 +349,38 @@ export default function InvoiceMatchingTool() {
                 ))}
               </select>
             </label>
-            <label className="text-xs text-slate-400">
+            <label className="text-xs font-medium text-[#57534E]">
               PO Qty
               <input
                 type="number"
                 min={0}
                 value={customRow.poQty}
                 onChange={(e) => setCustomRow({ ...customRow, poQty: Number(e.target.value) })}
-                className="mt-1 w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-1.5 font-mono text-sm text-white"
+                className="mt-1 w-full rounded-md border border-[#D6D1C6] bg-white px-3 py-1.5 font-mono text-sm text-[#171614] focus:border-[#1842B6] focus:outline-none"
               />
             </label>
-            <label className="text-xs text-slate-400">
+            <label className="text-xs font-medium text-[#57534E]">
               GRN Received Qty
               <input
                 type="number"
                 min={0}
                 value={customRow.grnQty}
                 onChange={(e) => setCustomRow({ ...customRow, grnQty: Number(e.target.value) })}
-                className="mt-1 w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-1.5 font-mono text-sm text-white"
+                className="mt-1 w-full rounded-md border border-[#D6D1C6] bg-white px-3 py-1.5 font-mono text-sm text-[#171614] focus:border-[#1842B6] focus:outline-none"
               />
             </label>
-            <label className="text-xs text-slate-400">
+            <label className="text-xs font-medium text-[#57534E]">
               Invoiced Qty
               <input
                 type="number"
                 min={0}
                 value={customRow.invQty}
                 onChange={(e) => setCustomRow({ ...customRow, invQty: Number(e.target.value) })}
-                className="mt-1 w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-1.5 font-mono text-sm text-white"
+                className="mt-1 w-full rounded-md border border-[#D6D1C6] bg-white px-3 py-1.5 font-mono text-sm text-[#171614] focus:border-[#1842B6] focus:outline-none"
               />
             </label>
             <div className="grid grid-cols-2 gap-2">
-              <label className="text-xs text-slate-400">
+              <label className="text-xs font-medium text-[#57534E]">
                 PO Price
                 <input
                   type="number"
@@ -389,10 +390,10 @@ export default function InvoiceMatchingTool() {
                   onChange={(e) =>
                     setCustomRow({ ...customRow, poUnitPrice: Number(e.target.value) })
                   }
-                  className="mt-1 w-full rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-sm text-white"
+                  className="mt-1 w-full rounded-md border border-[#D6D1C6] bg-white px-2.5 py-1.5 font-mono text-sm text-[#171614] focus:border-[#1842B6] focus:outline-none"
                 />
               </label>
-              <label className="text-xs text-slate-400">
+              <label className="text-xs font-medium text-[#57534E]">
                 Inv Price
                 <input
                   type="number"
@@ -402,7 +403,7 @@ export default function InvoiceMatchingTool() {
                   onChange={(e) =>
                     setCustomRow({ ...customRow, invUnitPrice: Number(e.target.value) })
                   }
-                  className="mt-1 w-full rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1.5 font-mono text-sm text-white"
+                  className="mt-1 w-full rounded-md border border-[#D6D1C6] bg-white px-2.5 py-1.5 font-mono text-sm text-[#171614] focus:border-[#1842B6] focus:outline-none"
                 />
               </label>
             </div>
@@ -410,7 +411,7 @@ export default function InvoiceMatchingTool() {
           <div className="mt-4 flex justify-end">
             <button
               type="submit"
-              className="cursor-pointer rounded-lg bg-cyan-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-cyan-400"
+              className="cursor-pointer rounded-lg bg-[#1842B6] px-4 py-2 text-xs font-semibold text-white hover:bg-[#123494]"
             >
               Run 3-Way Match on This Line
             </button>
@@ -419,90 +420,88 @@ export default function InvoiceMatchingTool() {
       )}
 
       {error && (
-        <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-200">
+        <div className="rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-4 text-sm text-[#991B1B]">
           <strong>Match Error:</strong> {error}
         </div>
       )}
 
       {!report ? (
-        <section className="grid gap-5 md:grid-cols-3">
-          <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-6">
-            <ShieldAlert className="mb-3 h-6 w-6 text-amber-400" />
-            <h3 className="font-semibold text-white">Price (PP) &amp; Quantity (DQ) Blocks</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-400">
-              Instantly flags unit price hikes above your tolerance (±1–5%) and quantities billed
-              beyond confirmed MIGO Goods Receipts.
+        <section className="grid gap-4 md:grid-cols-3">
+          <div className="rounded-xl border border-[#E6E2D8] bg-white p-6">
+            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg border border-[#FDE68A] bg-[#FFFBEB] text-[#92400E]">
+              <ShieldAlert className="h-5 w-5" />
+            </div>
+            <h3 className="font-semibold text-[#171614]">Price (PP) &amp; Quantity (DQ) Checks</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#57534E]">
+              Flags unit price increases above tolerance (±1–5%) and quantities billed beyond confirmed MIGO Goods Receipts.
             </p>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-6">
-            <AlertTriangle className="mb-3 h-6 w-6 text-rose-400" />
-            <h3 className="font-semibold text-white">Missing GRN &amp; Duplicate Detection</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-400">
-              Stops invoices with zero posted GRNs and flags duplicate vendor invoice submissions
-              before Accounts Payable posts a double payment.
+          <div className="rounded-xl border border-[#E6E2D8] bg-white p-6">
+            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg border border-[#FECACA] bg-[#FEF2F2] text-[#991B1B]">
+              <AlertTriangle className="h-5 w-5" />
+            </div>
+            <h3 className="font-semibold text-[#171614]">Missing GRN &amp; Duplicate Catch</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#57534E]">
+              Stops unreceived billings and catches duplicate supplier invoices before Accounts Payable releases a double payment.
             </p>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-6">
-            <Mail className="mb-3 h-6 w-6 text-cyan-400" />
-            <h3 className="font-semibold text-white">1-Click Vendor Hold &amp; MIRO Tickets</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-400">
-              Generates grounded vendor dispute emails and SAP MRBR / GLPI escalation notes with exact
-              PO, GRN, and VAT figures.
+          <div className="rounded-xl border border-[#E6E2D8] bg-white p-6">
+            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg border border-[#D6E2FF] bg-[#EFF4FF] text-[#1842B6]">
+              <Mail className="h-5 w-5" />
+            </div>
+            <h3 className="font-semibold text-[#171614]">1-Click Vendor Emails &amp; Tickets</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#57534E]">
+              Generates ready-to-send supplier dispute emails and SAP MRBR / GLPI escalation tickets with verified PO, GRN, and VAT numbers.
             </p>
           </div>
         </section>
       ) : (
         <>
-          {/* Executive Note */}
-          <div className="rounded-lg border border-slate-800 bg-slate-900/60 px-4 py-3 text-sm text-slate-200">
-            <span className="mr-2 rounded bg-cyan-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-cyan-300">
-              {report.mode === "live-gemini" ? "GEMINI SUMMARY" : "AUDIT SUMMARY"}
+          <div className="rounded-lg border border-[#D6E2FF] bg-[#EFF4FF]/70 px-4 py-3 text-sm text-[#1E293B]">
+            <span className="mr-2 rounded bg-[#1842B6] px-2 py-0.5 font-mono text-[10px] font-semibold text-white">
+              {report.mode === "live-gemini" ? "AI AUDIT NOTE" : "AUDIT SUMMARY"}
             </span>
             {report.executiveNote}
           </div>
 
-          {/* KPI Strip */}
           <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-              <div className="text-xs font-medium text-slate-400">Invoice Lines Audited</div>
-              <div className="mt-1 text-2xl font-bold text-white">{report.summary.totalLines}</div>
-              <div className="mt-1 text-xs text-slate-400">
-                PO Value: {report.currency}{" "}
-                {report.summary.totalPoValue.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+            <div className="rounded-xl border border-[#E6E2D8] bg-white p-4">
+              <div className="text-xs font-medium text-[#78716C]">Invoice Lines Audited</div>
+              <div className="mt-1 text-2xl font-bold text-[#171614]">{report.summary.totalLines}</div>
+              <div className="mt-1 text-xs text-[#78716C]">
+                PO Value: {report.currency} {fmt(report.summary.totalPoValue)}
               </div>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-              <div className="text-xs font-medium text-slate-400">MIRO Auto-Approve Ready</div>
-              <div className="mt-1 flex items-center gap-1.5 text-2xl font-bold text-emerald-300">
+            <div className="rounded-xl border border-[#E6E2D8] bg-white p-4">
+              <div className="text-xs font-medium text-[#78716C]">Auto-Approve Ready</div>
+              <div className="mt-1 flex items-center gap-1.5 text-2xl font-bold text-[#154D3A]">
                 <CheckCircle2 className="h-5 w-5" />
                 {report.summary.approvedLines}
               </div>
-              <div className="mt-1 text-xs text-slate-400">Within ±{report.priceTolerancePct}% tol.</div>
+              <div className="mt-1 text-xs text-[#78716C]">Within ±{report.priceTolerancePct}% tol.</div>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-              <div className="text-xs font-medium text-slate-400">Blocked Exceptions</div>
-              <div className="mt-1 text-2xl font-bold text-amber-300">
+            <div className="rounded-xl border border-[#E6E2D8] bg-white p-4">
+              <div className="text-xs font-medium text-[#78716C]">Blocked in MIRO</div>
+              <div className="mt-1 text-2xl font-bold text-[#B45309]">
                 {report.summary.blockedLines}
               </div>
-              <div className="mt-1 text-xs text-slate-400">
+              <div className="mt-1 text-xs text-[#78716C]">
                 {report.summary.duplicateFlags} duplicate flag(s)
               </div>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-              <div className="text-xs font-medium text-slate-400">Prevented Overbilling</div>
-              <div className="mt-1 text-2xl font-bold text-rose-300">
-                {report.currency}{" "}
-                {report.summary.totalExposure.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+            <div className="rounded-xl border border-[#E6E2D8] bg-white p-4">
+              <div className="text-xs font-medium text-[#78716C]">Prevented Overbilling</div>
+              <div className="mt-1 text-2xl font-bold text-[#B91C1C]">
+                {report.currency} {fmt(report.summary.totalExposure)}
               </div>
-              <div className="mt-1 text-xs text-slate-400">Exact deterministic variance</div>
+              <div className="mt-1 text-xs text-[#78716C]">Exact deterministic variance</div>
             </div>
           </section>
 
-          {/* Master-Detail */}
-          <div className="grid gap-6 lg:grid-cols-12">
+          <div className="grid gap-5 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-300">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#57534E]">
                   Invoice Queue ({filteredItems.length})
                 </h3>
                 <div className="flex gap-1 text-xs">
@@ -510,10 +509,10 @@ export default function InvoiceMatchingTool() {
                     <button
                       key={f}
                       onClick={() => setFilter(f)}
-                      className={`cursor-pointer rounded px-2.5 py-1 font-medium transition ${
+                      className={`cursor-pointer rounded-md px-2.5 py-1 font-medium transition ${
                         filter === f
-                          ? "bg-cyan-500 text-slate-950"
-                          : "bg-slate-900 text-slate-400 hover:text-white"
+                          ? "bg-[#1842B6] text-white"
+                          : "border border-[#E6E2D8] bg-white text-[#57534E] hover:text-[#171614]"
                       }`}
                     >
                       {f === "ALL" ? "All" : f === "BLOCKED" ? "Blocked" : "Approved"}
@@ -535,19 +534,19 @@ export default function InvoiceMatchingTool() {
                       }}
                       className={`w-full cursor-pointer rounded-xl border p-4 text-left transition ${
                         selected
-                          ? "border-cyan-400 bg-slate-900 shadow-lg shadow-cyan-500/10"
-                          : "border-slate-800 bg-slate-900/50 hover:border-slate-700"
+                          ? "border-[#1842B6] bg-white shadow-sm ring-1 ring-[#1842B6]/15"
+                          : "border-[#E6E2D8] bg-white/80 hover:border-[#CBC4B6] hover:bg-white"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <div className="font-mono text-xs text-slate-400">
+                          <div className="font-mono text-xs text-[#78716C]">
                             PO {item.row.poNumber} &bull; Inv {item.row.invoiceNumber}
                           </div>
-                          <div className="mt-0.5 font-semibold text-white">
+                          <div className="mt-0.5 font-semibold text-[#171614]">
                             {item.row.vendorName}
                           </div>
-                          <div className="text-xs text-slate-400">{item.row.description}</div>
+                          <div className="text-xs text-[#57534E]">{item.row.description}</div>
                         </div>
                         <span
                           className={`shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold ${badge.cls}`}
@@ -556,17 +555,19 @@ export default function InvoiceMatchingTool() {
                         </span>
                       </div>
 
-                      <div className="mt-3 flex items-center justify-between text-xs font-mono">
-                        <span className="text-slate-400">
+                      <div className="mt-3 flex items-center justify-between font-mono text-xs">
+                        <span className="text-[#78716C]">
                           PO {item.row.poQty} / GRN {item.row.grnQty} / Inv {item.row.invQty}
                         </span>
                         <span
                           className={
-                            item.financialExposure > 0 ? "text-rose-300" : "text-emerald-400"
+                            item.financialExposure > 0
+                              ? "font-medium text-[#B91C1C]"
+                              : "font-medium text-[#154D3A]"
                           }
                         >
                           {item.financialExposure > 0
-                            ? `Exposure: ${item.row.currency} ${item.financialExposure.toFixed(2)}`
+                            ? `Exposure: ${item.row.currency} ${fmt(item.financialExposure)}`
                             : "Cleared"}
                         </span>
                       </div>
@@ -578,102 +579,101 @@ export default function InvoiceMatchingTool() {
 
             <div className="lg:col-span-7">
               {activeItem && (
-                <div className="space-y-5 rounded-xl border border-slate-800 bg-slate-900/70 p-6">
-                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 pb-4">
+                <div className="space-y-5 rounded-xl border border-[#E6E2D8] bg-white p-6 shadow-xs">
+                  <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#EFECE4] pb-4">
                     <div>
-                      <div className="font-mono text-xs text-cyan-400">
+                      <div className="font-mono text-xs font-medium text-[#1842B6]">
                         {activeItem.id} &bull; SAP Block: {activeItem.sapBlockCode} &bull; Mat{" "}
                         {activeItem.row.materialCode}
                       </div>
-                      <h3 className="mt-1 text-xl font-bold text-white">
+                      <h3 className="mt-1 text-xl font-bold text-[#171614]">
                         {activeItem.row.vendorName}
                       </h3>
-                      <p className="text-sm text-slate-300">{activeItem.row.description}</p>
+                      <p className="text-sm text-[#57534E]">{activeItem.row.description}</p>
                     </div>
                     <div className="text-right">
-                      <div className="text-xs text-slate-400">Discrepancy Exposure</div>
+                      <div className="text-xs text-[#78716C]">Discrepancy Exposure</div>
                       <div
                         className={`text-2xl font-bold ${
-                          activeItem.financialExposure > 0 ? "text-rose-300" : "text-emerald-300"
+                          activeItem.financialExposure > 0 ? "text-[#B91C1C]" : "text-[#154D3A]"
                         }`}
                       >
-                        {activeItem.row.currency} {activeItem.financialExposure.toFixed(2)}
+                        {activeItem.row.currency} {fmt(activeItem.financialExposure)}
                       </div>
-                      <div className="text-[11px] text-slate-400">
+                      <div className="text-[11px] text-[#78716C]">
                         Inv Total incl. {activeItem.row.taxRatePct}% VAT: {activeItem.row.currency}{" "}
-                        {activeItem.invoiceTotalWithTax.toFixed(2)}
+                        {fmt(activeItem.invoiceTotalWithTax)}
                       </div>
                     </div>
                   </div>
 
-                  {/* 3-Way Comparison Visual Strip */}
+                  {/* 3-Way Comparison Strip */}
                   <div className="grid gap-3 sm:grid-cols-3">
-                    <div className="rounded-lg border border-slate-800 bg-slate-950/70 p-3.5">
-                      <div className="font-mono text-[11px] text-cyan-400">1. PO (ME23N)</div>
-                      <div className="mt-1 font-mono text-xs text-slate-400">
+                    <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F6] p-3.5">
+                      <div className="font-mono text-[11px] font-semibold text-[#1842B6]">1. PO (ME23N)</div>
+                      <div className="mt-0.5 font-mono text-xs text-[#78716C]">
                         #{activeItem.row.poNumber}
                       </div>
-                      <div className="mt-2 text-lg font-bold text-white">
+                      <div className="mt-2 text-lg font-bold text-[#171614]">
                         {activeItem.row.poQty} units
                       </div>
-                      <div className="font-mono text-xs text-slate-300">
-                        @ {activeItem.row.currency} {activeItem.row.poUnitPrice.toFixed(2)} ={" "}
-                        {activeItem.poLineTotal.toFixed(2)}
+                      <div className="font-mono text-xs text-[#57534E]">
+                        @ {activeItem.row.currency} {fmt(activeItem.row.poUnitPrice)} ={" "}
+                        {fmt(activeItem.poLineTotal)}
                       </div>
                     </div>
 
                     <div
                       className={`rounded-lg border p-3.5 ${
                         activeItem.row.grnQty < activeItem.row.invQty
-                          ? "border-rose-500/40 bg-rose-500/5"
-                          : "border-slate-800 bg-slate-950/70"
+                          ? "border-[#FECACA] bg-[#FEF2F2]/70"
+                          : "border-[#E6E2D8] bg-[#FAF9F6]"
                       }`}
                     >
-                      <div className="font-mono text-[11px] text-emerald-400">2. GRN (MIGO)</div>
-                      <div className="mt-1 font-mono text-xs text-slate-400">
+                      <div className="font-mono text-[11px] font-semibold text-[#154D3A]">2. GRN (MIGO)</div>
+                      <div className="mt-0.5 font-mono text-xs text-[#78716C]">
                         {activeItem.row.grnNumber ? `#${activeItem.row.grnNumber}` : "NOT POSTED"}
                       </div>
-                      <div className="mt-2 text-lg font-bold text-white">
+                      <div className="mt-2 text-lg font-bold text-[#171614]">
                         {activeItem.row.grnQty} units
                       </div>
-                      <div className="font-mono text-xs text-slate-300">
-                        Receipt Val: {activeItem.row.currency} {activeItem.grnValue.toFixed(2)}
+                      <div className="font-mono text-xs text-[#57534E]">
+                        Receipt Val: {activeItem.row.currency} {fmt(activeItem.grnValue)}
                       </div>
                     </div>
 
                     <div
                       className={`rounded-lg border p-3.5 ${
                         activeItem.financialExposure > 0
-                          ? "border-amber-500/40 bg-amber-500/5"
-                          : "border-emerald-500/30 bg-emerald-500/5"
+                          ? "border-[#FDE68A] bg-[#FFFBEB]/80"
+                          : "border-[#A7F3D0] bg-[#ECFDF5]/70"
                       }`}
                     >
-                      <div className="font-mono text-[11px] text-amber-300">3. INVOICE (MIRO)</div>
-                      <div className="mt-1 font-mono text-xs text-slate-400">
+                      <div className="font-mono text-[11px] font-semibold text-[#92400E]">3. INVOICE (MIRO)</div>
+                      <div className="mt-0.5 font-mono text-xs text-[#78716C]">
                         #{activeItem.row.invoiceNumber}
                       </div>
-                      <div className="mt-2 text-lg font-bold text-white">
+                      <div className="mt-2 text-lg font-bold text-[#171614]">
                         {activeItem.row.invQty} units
                       </div>
-                      <div className="font-mono text-xs text-slate-300">
-                        @ {activeItem.row.currency} {activeItem.row.invUnitPrice.toFixed(2)} (
+                      <div className="font-mono text-xs text-[#57534E]">
+                        @ {activeItem.row.currency} {fmt(activeItem.row.invUnitPrice)} (
                         {activeItem.priceVariancePct > 0 ? "+" : ""}
                         {activeItem.priceVariancePct}%)
                       </div>
                     </div>
                   </div>
 
-                  {/* Reason + T-Codes */}
                   <div>
-                    <p className="rounded-lg border border-slate-800 bg-slate-950/70 p-3.5 text-sm leading-relaxed text-slate-200">
+                    <p className="rounded-lg border border-[#EAE6DD] bg-[#FAF9F6] p-3.5 text-sm leading-relaxed text-[#292524]">
                       {activeItem.reasonSummary}
                     </p>
                     <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                      <span className="mr-1 text-xs font-medium text-slate-400">SAP T-Codes:</span>
+                      <span className="mr-1 text-xs font-medium text-[#78716C]">SAP T-Codes:</span>
                       {activeItem.recommendedTcodes.map((tc) => (
                         <span
                           key={tc}
-                          className="rounded border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-mono text-xs font-semibold text-cyan-300"
+                          className="rounded border border-[#D6E2FF] bg-[#EFF4FF] px-2 py-0.5 font-mono text-xs font-semibold text-[#1842B6]"
                         >
                           {tc}
                         </span>
@@ -681,15 +681,14 @@ export default function InvoiceMatchingTool() {
                     </div>
                   </div>
 
-                  {/* Action Steps */}
                   <div>
-                    <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
-                      Recommended SAP MM / AP Resolution Steps
+                    <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#57534E]">
+                      Recommended Resolution Steps
                     </h4>
-                    <ol className="space-y-2 text-sm text-slate-300">
+                    <ol className="space-y-2 text-sm text-[#44403C]">
                       {activeItem.resolutionSteps.map((step, i) => (
                         <li key={i} className="flex gap-2.5">
-                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-slate-800 font-mono text-xs font-bold text-cyan-300">
+                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EFF4FF] font-mono text-xs font-bold text-[#1842B6]">
                             {i + 1}
                           </span>
                           <span>{step}</span>
@@ -698,16 +697,15 @@ export default function InvoiceMatchingTool() {
                     </ol>
                   </div>
 
-                  {/* Switchable Copyable Vendor Email / MIRO Ticket */}
-                  <div className="rounded-lg border border-slate-700 bg-slate-950 p-4">
+                  <div className="rounded-lg border border-[#E6E2D8] bg-[#FAF9F6] p-4">
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                       <div className="flex gap-1.5">
                         <button
                           onClick={() => setDraftTab("email")}
-                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition ${
+                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                             draftTab === "email"
-                              ? "bg-cyan-500 text-slate-950"
-                              : "bg-slate-900 text-slate-400 hover:text-white"
+                              ? "bg-[#1842B6] text-white"
+                              : "border border-[#E6E2D8] bg-white text-[#57534E] hover:text-[#171614]"
                           }`}
                         >
                           <Mail className="h-3.5 w-3.5" />
@@ -715,10 +713,10 @@ export default function InvoiceMatchingTool() {
                         </button>
                         <button
                           onClick={() => setDraftTab("ticket")}
-                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition ${
+                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                             draftTab === "ticket"
-                              ? "bg-cyan-500 text-slate-950"
-                              : "bg-slate-900 text-slate-400 hover:text-white"
+                              ? "bg-[#1842B6] text-white"
+                              : "border border-[#E6E2D8] bg-white text-[#57534E] hover:text-[#171614]"
                           }`}
                         >
                           <Ticket className="h-3.5 w-3.5" />
@@ -735,23 +733,23 @@ export default function InvoiceMatchingTool() {
                               : activeItem.miroTicketDraft
                           )
                         }
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-700"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#D6D1C6] bg-white px-3 py-1.5 text-xs font-medium text-[#171614] shadow-xs hover:border-[#171614]"
                       >
                         {copiedKey === draftTab ? (
                           <>
-                            <ClipboardCheck className="h-3.5 w-3.5 text-emerald-400" />
+                            <ClipboardCheck className="h-3.5 w-3.5 text-[#154D3A]" />
                             Copied!
                           </>
                         ) : (
                           <>
-                            <ClipboardCopy className="h-3.5 w-3.5" />
+                            <ClipboardCopy className="h-3.5 w-3.5 text-[#57534E]" />
                             Copy {draftTab === "email" ? "Email" : "Ticket"}
                           </>
                         )}
                       </button>
                     </div>
 
-                    <pre className="whitespace-pre-wrap font-mono text-xs leading-relaxed text-slate-300">
+                    <pre className="whitespace-pre-wrap font-mono text-xs leading-relaxed text-[#44403C]">
                       {draftTab === "email"
                         ? activeItem.vendorDisputeDraft
                         : activeItem.miroTicketDraft}

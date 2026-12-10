@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SAP AI Reconciler — ERP Operations & Automation Suite",
+  title: "SAP AI Reconciler — ERP Operations & Automation Toolkit",
   description:
-    "Deterministic SAP Retail & MM operations suite: Inventory & POS IDoc Reconciliation, 3-Way Invoice Matching (PO/GRN/MIRO), WhatsApp/Excel/PDF Order Automation, and Multi-Currency Vendor Quote Comparison.",
+    "Clean enterprise SAP Retail & MM operations toolkit: Inventory & POS IDoc Reconciliation, 3-Way Invoice Matching (PO/GRN/MIRO), WhatsApp/Excel/PDF Order Automation, and Multi-Currency Vendor Quote Comparison.",
 };
 
 export default function RootLayout({
@@ -13,8 +13,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+    <html lang="en">
+      <body className="min-h-screen bg-[#F7F6F3] text-[#171614] antialiased selection:bg-[#1842B6]/15 selection:text-[#1842B6]">
         {children}
       </body>
     </html>

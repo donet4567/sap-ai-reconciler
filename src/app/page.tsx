@@ -7,8 +7,6 @@ import {
   FileCheck2,
   FileInput,
   Scale,
-  ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import InventoryReconcilerTool from "@/components/InventoryReconcilerTool";
 import InvoiceMatchingTool from "@/components/InvoiceMatchingTool";
@@ -58,42 +56,57 @@ export default function HomePage() {
   const [activeTool, setActiveTool] = useState<ToolId>("inventory");
 
   return (
-    <div className="min-h-screen bg-[#070b14] text-slate-200">
-      <main className="mx-auto max-w-7xl px-4 py-7 sm:px-6 lg:px-8">
-        {/* Top Suite Header */}
-        <header className="mb-6 flex flex-col gap-4 border-b border-slate-800/90 pb-5 lg:flex-row lg:items-end lg:justify-between">
+    <div className="min-h-screen bg-[#F7F6F3] text-[#171614]">
+      {/* Subtle 4-color studio top bar matching portfolio & LinkedIn brand */}
+      <div className="grid h-1 w-full grid-cols-4" aria-hidden="true">
+        <div className="bg-[#C84B24]" />
+        <div className="bg-[#1842B6]" />
+        <div className="bg-[#154D3A]" />
+        <div className="bg-[#C27D0E]" />
+      </div>
+
+      {/* Crisp White App Header */}
+      <header className="border-b border-[#E6E2D8] bg-white">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
           <div>
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300">
-              <Sparkles className="h-3.5 w-3.5" />
-              SAP IS-Retail / MM Operations Suite &bull; Deterministic Math + Grounded AI
+            <div className="flex items-center gap-2.5">
+              <h1 className="text-xl font-bold tracking-tight text-[#171614] sm:text-2xl">
+                SAP AI Reconciler<span className="text-[#C84B24]">.</span>
+              </h1>
+              <span className="rounded-md border border-[#D6E2FF] bg-[#EFF4FF] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#1842B6]">
+                4-Tool ERP Suite
+              </span>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              SAP AI Reconciler &amp; Operations Toolkit
-            </h1>
-            <p className="mt-1 max-w-2xl text-sm text-slate-400">
-              Four practical ERP support tools in one workspace — built from 6 years of GCC hypermarket
-              SAP Retail operations. No login required; click any sample button or upload your own file.
+            <p className="mt-1 text-sm text-[#57534E]">
+              Practical SAP Retail &amp; MM support tools — click any sample button or upload your own file, no login required.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 font-medium text-emerald-300">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Zero-Hallucination Math
-            </span>
+          <div className="flex flex-wrap items-center gap-2.5 text-xs">
+            <a
+              href="https://github.com/donetj/sap-ai-reconciler"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#E6E2D8] bg-[#FAF9F6] px-3 py-1.5 font-medium text-[#44403C] transition hover:border-[#171614]/30 hover:text-[#171614]"
+            >
+              GitHub
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
             <a
               href="https://donet-portfolio.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 font-medium text-slate-300 transition hover:border-slate-600 hover:text-white"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#E6E2D8] bg-white px-3 py-1.5 font-medium text-[#171614] shadow-xs transition hover:border-[#1842B6] hover:text-[#1842B6]"
             >
               Built by Donet Joseph
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
-        </header>
+        </div>
+      </header>
 
-        {/* 4-Tool Primary Navigation Tabs */}
+      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        {/* Clean 4-Tool Selector Tabs */}
         <nav
           aria-label="SAP AI Operations Tools"
           role="tablist"
@@ -110,15 +123,15 @@ export default function HomePage() {
                 onClick={() => setActiveTool(tool.id)}
                 className={`group flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 text-left transition ${
                   isActive
-                    ? "border-cyan-400 bg-slate-900 shadow-lg shadow-cyan-500/10"
-                    : "border-slate-800/90 bg-slate-900/40 hover:border-slate-700 hover:bg-slate-900/70"
+                    ? "border-[#1842B6] bg-white shadow-sm ring-1 ring-[#1842B6]/15"
+                    : "border-[#E6E2D8] bg-white/80 hover:border-[#CBC4B6] hover:bg-white"
                 }`}
               >
                 <span
                   className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border transition ${
                     isActive
-                      ? "border-cyan-400/50 bg-cyan-500/15 text-cyan-300"
-                      : "border-slate-800 bg-slate-950 text-slate-400 group-hover:text-slate-200"
+                      ? "border-[#D6E2FF] bg-[#EFF4FF] text-[#1842B6]"
+                      : "border-[#EAE6DD] bg-[#FAF9F6] text-[#57534E] group-hover:text-[#171614]"
                   }`}
                 >
                   <Icon className="h-5 w-5" />
@@ -127,20 +140,16 @@ export default function HomePage() {
                   <div className="flex items-center gap-1.5">
                     <span
                       className={`font-mono text-[10px] font-semibold ${
-                        isActive ? "text-cyan-400" : "text-slate-500"
+                        isActive ? "text-[#1842B6]" : "text-[#78716C]"
                       }`}
                     >
                       {tool.badge}
                     </span>
-                    <span
-                      className={`truncate text-sm font-semibold ${
-                        isActive ? "text-white" : "text-slate-200"
-                      }`}
-                    >
+                    <span className="truncate text-sm font-semibold text-[#171614]">
                       {tool.label}
                     </span>
                   </div>
-                  <div className="mt-0.5 truncate font-mono text-[11px] text-slate-400">
+                  <div className="mt-0.5 truncate font-mono text-[11px] text-[#78716C]">
                     {tool.subtitle}
                   </div>
                 </div>
@@ -149,7 +158,7 @@ export default function HomePage() {
           })}
         </nav>
 
-        {/* Keep all 4 tool workspaces mounted so switching tabs preserves state cleanly */}
+        {/* All 4 tool workspaces stay mounted so switching preserves data */}
         <section className={activeTool === "inventory" ? "block" : "hidden"}>
           <InventoryReconcilerTool />
         </section>
@@ -163,27 +172,27 @@ export default function HomePage() {
           <QuoteComparisonTool />
         </section>
 
-        {/* Subtle Footer */}
-        <footer className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-5 text-xs text-slate-500">
+        {/* Quiet Footer */}
+        <footer className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-[#E6E2D8] pt-5 text-xs text-[#78716C]">
           <span>
-            SAP AI Reconciler Suite &bull; Deterministic TypeScript Math + Zod Validation + Optional Gemini 2.5 Flash
+            Deterministic TypeScript math &bull; Zero arithmetic hallucinations &bull; Optional Gemini 2.5 Flash summaries
           </span>
           <div className="flex items-center gap-4">
             <a
               href="https://github.com/donetj/sap-ai-reconciler"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-slate-300"
+              className="hover:text-[#171614]"
             >
-              GitHub Source
+              Open-Source Code
             </a>
             <a
               href="https://donet-portfolio.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-slate-300"
+              className="hover:text-[#171614]"
             >
-              Portfolio
+              donet-portfolio.vercel.app
             </a>
           </div>
         </footer>
