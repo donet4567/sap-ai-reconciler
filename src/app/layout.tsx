@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SAP AI Reconciler — IS-Retail & MM Discrepancy Copilot",
+  title: "SAP AI Reconciler — ERP Operations & Automation Suite",
   description:
-    "Deterministic SAP MM/IS-Retail variance engine paired with hybrid pgvector RAG, Gemini structured triage, citation guardrails, and GLPI ticket drafting.",
+    "Deterministic SAP Retail & MM operations suite: Inventory & POS IDoc Reconciliation, 3-Way Invoice Matching (PO/GRN/MIRO), WhatsApp/Excel/PDF Order Automation, and Multi-Currency Vendor Quote Comparison.",
 };
 
 export default function RootLayout({
