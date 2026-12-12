@@ -84,15 +84,6 @@ export default function HomePage() {
 
           <div className="flex flex-wrap items-center gap-2.5 text-xs">
             <a
-              href="https://github.com/donetj/sap-ai-reconciler"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-lg border border-[#E6E2D8] bg-[#FAF9F6] px-3 py-1.5 font-medium text-[#44403C] transition hover:border-[#171614]/30 hover:text-[#171614]"
-            >
-              GitHub
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-            <a
               href="https://donet-portfolio.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
@@ -178,14 +169,6 @@ export default function HomePage() {
             Deterministic TypeScript math &bull; Zero arithmetic hallucinations &bull; Optional Gemini 2.5 Flash summaries
           </span>
           <div className="flex items-center gap-4">
-            <a
-              href="https://github.com/donetj/sap-ai-reconciler"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#171614]"
-            >
-              Open-Source Code
-            </a>
             <a
               href="https://donet-portfolio.vercel.app"
               target="_blank"
